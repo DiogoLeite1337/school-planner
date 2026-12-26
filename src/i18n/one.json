@@ -1,0 +1,502 @@
+{
+  "All {n} files are complete.": {
+    "en": "The file is complete.",
+    "de": "Die Datei ist vollständig.",
+    "fr": "Le fichier est complet."
+  },
+  "and {n} more mistakes that keep it from compiling": {
+    "en": "and 1 more mistake that keeps it from compiling",
+    "de": "und 1 weiterer Fehler, wegen dem es sich nicht kompilieren lässt",
+    "fr": "et 1 autre erreur qui empêche de compiler"
+  },
+  "Copied to {n} lessons": {
+    "en": "Copied to {n} lesson",
+    "de": "In {n} Stunde kopiert",
+    "fr": "Copié dans {n} leçon"
+  },
+  "Empty = {n} days before the lesson": {
+    "en": "Empty = {n} day before the lesson",
+    "de": "Leer = {n} Tag vor der Stunde",
+    "fr": "Vide = {n} jour avant la leçon"
+  },
+  "Enter {n} marks": {
+    "en": "Enter 1 mark",
+    "de": "1 Note eintragen",
+    "fr": "Inscrire 1 note"
+  },
+  "F11 due {n} days before the lesson": {
+    "en": "F11 due {n} day before the lesson",
+    "de": "F11 fällig {n} Tag vor der Stunde",
+    "fr": "F11 à rendre {n} jour avant la leçon"
+  },
+  "Import {n} events": {
+    "en": "Import {n} event",
+    "de": "{n} Termin importieren",
+    "fr": "Importer {n} événement"
+  },
+  "in {n} days": {
+    "en": "in {n} day",
+    "de": "in {n} Tag",
+    "fr": "dans {n} jour"
+  },
+  "Last backup {n} days ago.": {
+    "en": "Last backup {n} day ago.",
+    "de": "Letzte Sicherung vor {n} Tag.",
+    "fr": "Dernière sauvegarde il y a {n} jour."
+  },
+  "Make-up test created for {n} students": {
+    "en": "Make-up test created for {n} student",
+    "de": "Nachschreibearbeit für {n} Schüler angelegt",
+    "fr": "Rattrapage créé pour {n} élève"
+  },
+  "Move {n} lessons": {
+    "en": "Move {n} lesson",
+    "de": "{n} Stunde verschieben",
+    "fr": "Déplacer {n} leçon"
+  },
+  "moves {n} steps altogether": {
+    "en": "moves {n} step altogether",
+    "de": "bewegt sich insgesamt {n} Schritt",
+    "fr": "avance de {n} pas en tout"
+  },
+  "MyIFEN last updated {n} days ago.": {
+    "en": "MyIFEN last updated {n} day ago.",
+    "de": "MyIFEN zuletzt vor {n} Tag aktualisiert.",
+    "fr": "MyIFEN mis à jour il y a {n} jour."
+  },
+  "Next {n} days": {
+    "en": "Next day",
+    "de": "Nächster Tag",
+    "fr": "Prochain jour"
+  },
+  "no tests in the last {n} weeks": {
+    "en": "no tests in the last week",
+    "de": "keine Tests in der letzten Woche",
+    "fr": "pas d'épreuve la dernière semaine"
+  },
+  "Reading {n} items…": {
+    "en": "Reading {n} item…",
+    "de": "{n} Element wird gelesen…",
+    "fr": "Lecture de {n} élément…"
+  },
+  "This question has {n} points at most.": {
+    "en": "This question has {n} point at most.",
+    "de": "Diese Frage hat höchstens {n} Punkt.",
+    "fr": "Cette question vaut {n} point au maximum."
+  },
+  "Where do these {n} files go?": {
+    "en": "Where does this file go?",
+    "de": "Wohin mit dieser Datei?",
+    "fr": "Où va ce fichier ?"
+  },
+  "{c} {p}: {n} tests without a free “Test” column": {
+    "en": "{c} {p}: {n} test without a free “Test” column",
+    "de": "{c} {p}: {n} Test ohne freie „Test“-Spalte",
+    "fr": "{c} {p} : {n} épreuve sans colonne « Test » libre"
+  },
+  "{c}: {n} changes": {
+    "en": "{c}: {n} change",
+    "de": "{c}: {n} Änderung",
+    "fr": "{c} : {n} changement"
+  },
+  "{n} absences": {
+    "en": "{n} absence",
+    "de": "{n} Abwesenheit",
+    "fr": "{n} absence"
+  },
+  "{n} absent today skipped": {
+    "en": "1 absent today skipped",
+    "de": "1 heute Abwesender übersprungen",
+    "fr": "1 absent aujourd'hui ignoré"
+  },
+  "{n} averages skipped (tests already entered)": {
+    "en": "1 average skipped (test already entered)",
+    "de": "1 Durchschnitt übersprungen (Test schon eingetragen)",
+    "fr": "1 moyenne ignorée (épreuve déjà saisie)"
+  },
+  "{n} cells to fill": {
+    "en": "{n} cell to fill",
+    "de": "{n} Zelle auszufüllen",
+    "fr": "{n} cellule à remplir"
+  },
+  "{n} class councils": {
+    "en": "1 class council",
+    "de": "1 Klassenkonferenz",
+    "fr": "1 conseil de classe"
+  },
+  "{n} corrected": {
+    "en": "1 corrected",
+    "de": "1 korrigiert",
+    "fr": "1 corrigé"
+  },
+  "{n} criteria": {
+    "en": "{n} criterion",
+    "de": "{n} Kriterium",
+    "fr": "{n} critère"
+  },
+  "{n} dated lines found.": {
+    "en": "1 dated line found.",
+    "de": "1 Zeile mit Datum gefunden.",
+    "fr": "1 ligne datée trouvée."
+  },
+  "{n} dates added": {
+    "en": "{n} date added",
+    "de": "{n} Datum ergänzt",
+    "fr": "{n} date ajoutée"
+  },
+  "{n} days ago": {
+    "en": "{n} day ago",
+    "de": "vor {n} Tag",
+    "fr": "il y a {n} jour"
+  },
+  "{n} deadlines": {
+    "en": "1 deadline",
+    "de": "1 Frist",
+    "fr": "1 délai"
+  },
+  "{n} entries removed": {
+    "en": "{n} entry removed",
+    "de": "{n} Eintrag entfernt",
+    "fr": "{n} entrée supprimée"
+  },
+  "{n} events imported": {
+    "en": "{n} event imported",
+    "de": "{n} Termin importiert",
+    "fr": "{n} événement importé"
+  },
+  "{n} files added": {
+    "en": "{n} file added",
+    "de": "{n} Datei hinzugefügt",
+    "fr": "{n} fichier ajouté"
+  },
+  "{n} files attached to the note": {
+    "en": "{n} file attached to the note",
+    "de": "{n} Datei an die Notiz angehängt",
+    "fr": "{n} fichier joint à la note"
+  },
+  "{n} files attached to {x}": {
+    "en": "{n} file attached to {x}",
+    "de": "{n} Datei angehängt an {x}",
+    "fr": "{n} fichier joint à {x}"
+  },
+  "{n} files could not be read.": {
+    "en": "{n} file could not be read.",
+    "de": "{n} Datei nicht lesbar.",
+    "fr": "{n} fichier illisible."
+  },
+  "{n} files filed under Files → IFEN.": {
+    "en": "{n} file filed under Files → IFEN.",
+    "de": "{n} Datei unter Dateien → IFEN abgelegt.",
+    "fr": "{n} fichier rangé dans Fichiers → IFEN."
+  },
+  "{n} files saved": {
+    "en": "{n} file saved",
+    "de": "{n} Datei gespeichert",
+    "fr": "{n} fichier enregistré"
+  },
+  "{n} files saved for {x}": {
+    "en": "{n} file saved for {x}",
+    "de": "{n} Datei für {x} gespeichert",
+    "fr": "{n} fichier enregistré pour {x}"
+  },
+  "{n} files · {s}": {
+    "en": "{n} file · {s}",
+    "de": "{n} Datei · {s}",
+    "fr": "{n} fichier · {s}"
+  },
+  "{n} hand-ins marked": {
+    "en": "1 hand-in marked",
+    "de": "1 Abgabe markiert",
+    "fr": "1 rendu marqué"
+  },
+  "{n} hand-ins marked; the others are marked missing.": {
+    "en": "{n} hand-in marked; the others are marked missing.",
+    "de": "{n} Abgabe markiert; die anderen als fehlend markiert.",
+    "fr": "{n} rendu marqué ; les autres sont marqués manquants."
+  },
+  "{n} IFEN sessions": {
+    "en": "1 IFEN session",
+    "de": "1 IFEN-Sitzung",
+    "fr": "1 séance IFEN"
+  },
+  "{n} late": {
+    "en": "1 late",
+    "de": "1 verspätet",
+    "fr": "1 retard"
+  },
+  "{n} lesson dates added — now fill in the topics.": {
+    "en": "1 lesson date added — now fill in the topic.",
+    "de": "1 Stundendatum eingetragen — jetzt das Thema ergänzen.",
+    "fr": "1 date de leçon ajoutée — complète maintenant le thème."
+  },
+  "{n} lessons got their topic from the plan": {
+    "en": "{n} lesson got its topic from the plan",
+    "de": "{n} Stunde hat ihr Thema aus der Planung erhalten",
+    "fr": "{n} leçon a reçu son thème du plan"
+  },
+  "{n} lessons in the next 4 weeks have no plan yet.": {
+    "en": "{n} lesson in the next 4 weeks has no plan yet.",
+    "de": "{n} Stunde in den nächsten 4 Wochen ist noch nicht geplant.",
+    "fr": "{n} leçon des 4 prochaines semaines n’est pas encore préparée."
+  },
+  "{n} lessons marked as done": {
+    "en": "{n} lesson marked as done",
+    "de": "{n} Stunde als gehalten markiert",
+    "fr": "{n} cours marqué comme fait"
+  },
+  "{n} lessons moved": {
+    "en": "{n} lesson moved",
+    "de": "{n} Stunde verschoben",
+    "fr": "{n} leçon déplacée"
+  },
+  "{n} lessons short": {
+    "en": "{n} lesson short",
+    "de": "{n} Stunde zu wenig",
+    "fr": "il manque {n} leçon"
+  },
+  "{n} lessons that do not take place": {
+    "en": "{n} lesson that does not take place",
+    "de": "{n} Lektion, die ausfällt",
+    "fr": "{n} leçon qui n’a pas lieu"
+  },
+  "{n} lessons this year": {
+    "en": "{n} lesson this year",
+    "de": "{n} Stunde in diesem Jahr",
+    "fr": "{n} leçon cette année"
+  },
+  "{n} lessons/week": {
+    "en": "{n} lesson/week",
+    "de": "{n} Lektion/Woche",
+    "fr": "{n} leçon/semaine"
+  },
+  "{n} lines": {
+    "en": "{n} line",
+    "de": "{n} Zeile",
+    "fr": "{n} ligne"
+  },
+  "{n} linked with the barème": {
+    "en": "1 linked with the barème",
+    "de": "1 mit dem Bewertungsschema verbunden",
+    "fr": "1 reliée au barème"
+  },
+  "{n} marks": {
+    "en": "{n} mark",
+    "de": "{n} Note",
+    "fr": "{n} note"
+  },
+  "{n} marks entered": {
+    "en": "1 mark entered",
+    "de": "1 Note eingetragen",
+    "fr": "1 note inscrite"
+  },
+  "{n} new classes": {
+    "en": "1 new class",
+    "de": "1 neue Klasse",
+    "fr": "1 nouvelle classe"
+  },
+  "{n} new tests": {
+    "en": "1 new test",
+    "de": "1 neuer Test",
+    "fr": "1 nouvelle épreuve"
+  },
+  "{n} notes": {
+    "en": "{n} note",
+    "de": "{n} Notiz",
+    "fr": "{n} note"
+  },
+  "{n} notes created": {
+    "en": "{n} note created",
+    "de": "{n} Notiz erstellt",
+    "fr": "{n} note créée"
+  },
+  "{n} of these templates are already here. Replace them with those of the pack? Your own changes to them are lost.": {
+    "en": "One of these templates is already here. Replace it with the one of the pack? Your own changes to it are lost.",
+    "de": "Eine dieser Vorlagen ist schon da. Durch die aus dem Paket ersetzen? Deine eigenen Änderungen daran gehen verloren.",
+    "fr": "Un de ces modèles est déjà là. Le remplacer par celui du paquet ? Tes propres modifications seront perdues."
+  },
+  "{n} old timetable slots ended": {
+    "en": "1 old timetable slot ended",
+    "de": "1 alter Stundenplan-Eintrag beendet",
+    "fr": "1 ancien créneau terminé"
+  },
+  "{n} open": {
+    "en": "1 open",
+    "de": "1 offen",
+    "fr": "1 ouvert"
+  },
+  "{n} phases": {
+    "en": "1 phase",
+    "de": "1 Phase",
+    "fr": "1 phase"
+  },
+  "{n} placeholders found": {
+    "en": "1 placeholder found",
+    "de": "1 Platzhalter gefunden",
+    "fr": "1 champ trouvé"
+  },
+  "{n} places": {
+    "en": "{n} place",
+    "de": "{n} Stelle",
+    "fr": "{n} endroit"
+  },
+  "{n} points": {
+    "en": "{n} point",
+    "de": "{n} Punkt",
+    "fr": "{n} point"
+  },
+  "{n} points have no check: judge them yourself": {
+    "en": "{n} point has no check: judge it yourself",
+    "de": "{n} Punkt ohne Kontrolle: selbst bewerten",
+    "fr": "{n} point sans vérification : à juger toi-même"
+  },
+  "{n} points missing": {
+    "en": "{n} point missing",
+    "de": "{n} Punkt fehlt",
+    "fr": "il manque {n} point"
+  },
+  "{n} points of the barème have no check. In the estimate they count like the rest; you judge them yourself.": {
+    "en": "{n} point of the barème has no check. In the estimate it counts like the rest; you judge it yourself.",
+    "de": "{n} Punkt des Bewertungsschemas hat keine Kontrolle. In der Schätzung zählt er wie der Rest; du bewertest ihn selbst.",
+    "fr": "{n} point du barème n’a pas de vérification. Dans l’estimation, il compte comme le reste ; tu le juges toi-même."
+  },
+  "{n} points too many": {
+    "en": "{n} point too many",
+    "de": "{n} Punkt zu viel",
+    "fr": "{n} point de trop"
+  },
+  "{n} present": {
+    "en": "1 present",
+    "de": "1 anwesend",
+    "fr": "1 présent"
+  },
+  "{n} projects": {
+    "en": "{n} project",
+    "de": "{n} Projekt",
+    "fr": "{n} projet"
+  },
+  "{n} questions prepared.": {
+    "en": "{n} question prepared.",
+    "de": "{n} Frage vorbereitet.",
+    "fr": "{n} question préparée."
+  },
+  "{n} remarks prepared": {
+    "en": "{n} remark prepared",
+    "de": "{n} Bemerkung vorbereitet",
+    "fr": "{n} remarque préparée"
+  },
+  "{n} replaced": {
+    "en": "{n} replaced",
+    "de": "{n} ersetzt",
+    "fr": "{n} remplacé"
+  },
+  "{n} sessions": {
+    "en": "{n} session",
+    "de": "{n} Sitzung",
+    "fr": "{n} séance"
+  },
+  "{n} single events": {
+    "en": "1 single event",
+    "de": "1 Einzeltermin",
+    "fr": "1 événement ponctuel"
+  },
+  "{n} single events (substitutions, extra lessons…)": {
+    "en": "1 single event (substitution, extra lesson…)",
+    "de": "1 Einzeltermin (Vertretung, Zusatzstunde…)",
+    "fr": "1 événement ponctuel (remplacement, leçon en plus…)"
+  },
+  "{n} students": {
+    "en": "{n} student",
+    "de": "{n} Schüler",
+    "fr": "{n} élève"
+  },
+  "{n} students added": {
+    "en": "{n} student added",
+    "de": "{n} Schüler hinzugefügt",
+    "fr": "{n} élève ajouté"
+  },
+  "{n} templates imported": {
+    "en": "{n} template imported",
+    "de": "{n} Vorlage importiert",
+    "fr": "{n} modèle importé"
+  },
+  "{n} tests": {
+    "en": "{n} test",
+    "de": "{n} Test",
+    "fr": "{n} épreuve"
+  },
+  "{n} tests not fully marked yet": {
+    "en": "{n} test not fully marked yet",
+    "de": "{n} Test noch nicht ganz korrigiert",
+    "fr": "{n} épreuve pas encore entièrement corrigée"
+  },
+  "{n} things due": {
+    "en": "{n} thing due",
+    "de": "{n} Sache fällig",
+    "fr": "{n} échéance"
+  },
+  "{n} tips added to your feedback rules": {
+    "en": "{n} tip added to your feedback rules",
+    "de": "{n} Tipp zu deinen Feedback-Regeln hinzugefügt",
+    "fr": "{n} conseil ajouté à tes règles de feedback"
+  },
+  "{n} topics have no date yet.": {
+    "en": "{n} topic has no date yet.",
+    "de": "{n} Thema hat noch kein Datum.",
+    "fr": "{n} thème n’a pas encore de date."
+  },
+  "{n} topics have no date.": {
+    "en": "{n} topic has no date.",
+    "de": "{n} Thema hat kein Datum.",
+    "fr": "{n} thème n'a pas de date."
+  },
+  "{n} topics no longer fit before the end of the year (date cleared).": {
+    "en": "1 topic no longer fits before the end of the year (date cleared).",
+    "de": "1 Thema passt nicht mehr ins Schuljahr (Datum gelöscht).",
+    "fr": "1 thème ne tient plus avant la fin de l'année (date effacée)."
+  },
+  "{n} topics scheduled": {
+    "en": "{n} topic scheduled",
+    "de": "{n} Thema eingeplant",
+    "fr": "{n} thème planifié"
+  },
+  "{n} topics with past dates are not ticked. Tick them if done, or shift the plan.": {
+    "en": "{n} topic with a past date is not ticked. Tick it if done, or shift the plan.",
+    "de": "{n} Thema mit vergangenem Datum ist nicht abgehakt. Abhaken, wenn erledigt, oder Planung verschieben.",
+    "fr": "{n} thème à la date passée n’est pas coché. Coche-le si fait, ou décale le plan."
+  },
+  "{n} training entries": {
+    "en": "1 training entry",
+    "de": "1 Fortbildungseintrag",
+    "fr": "1 entrée de formation"
+  },
+  "{n} weekly duties": {
+    "en": "1 weekly duty",
+    "de": "1 wöchentliche Aufsicht",
+    "fr": "1 surveillance hebdomadaire"
+  },
+  "{n} contents added": {
+    "en": "{n} content added",
+    "de": "{n} Inhalt hinzugefügt",
+    "fr": "{n} contenu ajouté"
+  },
+  "Delete these {n} files?": {
+    "en": "Delete this file?",
+    "de": "Diese Datei löschen?",
+    "fr": "Supprimer ce fichier ?"
+  },
+  "Files of {n} students": {
+    "en": "Files of 1 student",
+    "de": "Dateien von 1 Schüler",
+    "fr": "Fichiers de 1 élève"
+  },
+  "Starter file of {n} students": {
+    "en": "Starter file of 1 student",
+    "de": "Vorlage bei 1 Schüler",
+    "fr": "Fichier de départ de 1 élève"
+  },
+  "{n} files": {
+    "en": "1 file",
+    "de": "1 Datei",
+    "fr": "1 fichier"
+  }
+}

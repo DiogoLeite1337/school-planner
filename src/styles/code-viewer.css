@@ -1,0 +1,134 @@
+/* Preview of code and what belongs to it */
+.code-wrap {
+  display: flex;
+  font: 12.5px/1.6 var(--mono);
+  min-height: 100%;
+  align-items: stretch;
+}
+.code-gutter {
+  margin: 0;
+  padding: 12px 10px 12px 14px;
+  text-align: right;
+  color: var(--text-3);
+  user-select: none;
+  background: var(--surface-2);
+  border-right: 1px solid var(--border);
+  flex: none;
+}
+.code-body {
+  margin: 0;
+  padding: 12px 16px;
+  flex: 1;
+  tab-size: 4;
+  white-space: pre;
+  min-width: 0;
+}
+.code-body .kw {
+  color: #9333ea;
+}
+.code-body .str {
+  color: #15803d;
+}
+.code-body .com {
+  color: var(--text-3);
+  font-style: italic;
+}
+.code-body .num {
+  color: #c2410c;
+}
+[data-theme='dark'] .code-body .kw {
+  color: #c084fc;
+}
+[data-theme='dark'] .code-body .str {
+  color: #4ade80;
+}
+[data-theme='dark'] .code-body .num {
+  color: #fb923c;
+}
+.plan-table td {
+  vertical-align: middle;
+}
+.plan-table tr.past-open td {
+  background: var(--warn-soft);
+}
+.plan-table tr.done td {
+  color: var(--text-3);
+}
+.plan-table tr.today-row td {
+  border-top: 2px solid var(--accent);
+}
+.plan-table input.topic {
+  border-color: transparent;
+  background: transparent;
+  height: 32px;
+  padding: 0 6px;
+  font-weight: 550;
+}
+.plan-table input.topic:hover {
+  border-color: var(--border);
+}
+.plan-table input.topic:focus {
+  background: var(--surface);
+}
+.plan-table input.pdate {
+  border-color: transparent;
+  background: transparent;
+  height: 30px;
+  padding: 0 4px;
+  width: 132px;
+}
+.plan-table input.pdate:hover {
+  border-color: var(--border);
+}
+.kind-test {
+  background: var(--danger-soft);
+  color: var(--danger-text);
+}
+.kind-project {
+  background: var(--info-soft);
+  color: var(--info-text);
+}
+.kind-revision {
+  background: var(--warn-soft);
+  color: var(--warn-text);
+}
+.kind-lesson {
+  background: var(--surface-3);
+  color: var(--text-2);
+}
+.journal-entry {
+  border-left: 3px solid var(--accent);
+  padding: 4px 0 4px 14px;
+  margin-bottom: 18px;
+}
+
+.tab-warn {
+  position: fixed;
+  top: calc(var(--topbar-h) + 8px);
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 250;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--warn);
+  color: #fff;
+  padding: 8px 10px 8px 14px;
+  border-radius: 10px;
+  box-shadow: var(--shadow-lg);
+  font-size: 13px;
+  max-width: min(94vw, 640px);
+}
+.tab-warn button {
+  border: 0;
+  background: rgba(255, 255, 255, 0.2);
+  color: #fff;
+  border-radius: 7px;
+  height: 28px;
+  padding: 0 10px;
+  font-weight: 600;
+}
+button.callout {
+  font: inherit;
+  color: inherit;
+}

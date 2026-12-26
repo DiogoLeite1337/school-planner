@@ -1,0 +1,304 @@
+/* Today, gradebook, tasks */
+.hero {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+}
+.hero h2 {
+  font-size: 24px;
+  margin: 0;
+  letter-spacing: -0.025em;
+}
+.hero p {
+  margin: 3px 0 0;
+  color: var(--text-2);
+}
+.timeline {
+  display: flex;
+  flex-direction: column;
+}
+.tl-item {
+  display: grid;
+  grid-template-columns: 62px 14px minmax(0, 1fr);
+  gap: 10px;
+  align-items: stretch;
+  padding: 0 16px;
+  cursor: pointer;
+}
+.tl-item:hover {
+  background: var(--surface-2);
+}
+.tl-time {
+  font-size: 12px;
+  color: var(--text-2);
+  padding: 11px 0;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+.tl-time small {
+  display: block;
+  color: var(--text-3);
+}
+.tl-rail {
+  position: relative;
+  display: flex;
+  justify-content: center;
+}
+.tl-rail::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: var(--border);
+}
+.tl-rail i {
+  position: relative;
+  margin-top: 15px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  border: 2px solid var(--surface);
+  box-shadow: 0 0 0 2px var(--c, var(--accent));
+  background: var(--c, var(--accent));
+}
+.tl-item.past {
+  opacity: 0.55;
+}
+.tl-item.now .tl-rail i {
+  animation: pulse 1.6s infinite;
+}
+@keyframes pulse {
+  50% {
+    box-shadow: 0 0 0 5px color-mix(in srgb, var(--c, var(--accent)) 30%, transparent);
+  }
+}
+.tl-body {
+  padding: 9px 0;
+  min-width: 0;
+  border-bottom: 1px solid var(--border);
+}
+.tl-item:last-child .tl-body {
+  border-bottom: 0;
+}
+
+/* ---------- Gradebook ---------- */
+.gb th.exam {
+  text-align: center;
+  min-width: 96px;
+  cursor: pointer;
+}
+.gb th.exam small {
+  display: block;
+  font-weight: 500;
+  color: var(--text-3);
+  font-size: 11px;
+}
+.gb td.score {
+  text-align: center;
+  padding: 4px 6px;
+}
+.gb .score-in {
+  width: 62px;
+  height: 30px;
+  text-align: center;
+  border-radius: 7px;
+  font-variant-numeric: tabular-nums;
+  padding: 0 4px;
+}
+.gb .score-in.fail {
+  color: var(--danger-text);
+  font-weight: 650;
+}
+.gb .score-in.st {
+  font-size: 11px;
+  font-weight: 650;
+  color: var(--text-3);
+}
+.gb td.avg {
+  text-align: center;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.gb td.avg.fail {
+  color: var(--danger-text);
+}
+.gb td.avg.pass {
+  color: var(--ok-text);
+}
+.gb .na {
+  color: var(--text-3);
+}
+.st-pill {
+  font-size: 10.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  padding: 1px 6px;
+  border-radius: 5px;
+}
+.st-ill {
+  background: var(--info-soft);
+  color: var(--info-text);
+}
+.st-absent {
+  background: var(--danger-soft);
+  color: var(--danger-text);
+}
+.hist {
+  display: flex;
+  align-items: flex-end;
+  gap: 4px;
+  height: 90px;
+  padding-top: 6px;
+}
+.hist div {
+  flex: 1;
+  background: var(--accent);
+  border-radius: 4px 4px 0 0;
+  min-height: 2px;
+  position: relative;
+}
+.hist div.fail {
+  background: color-mix(in srgb, var(--danger) 75%, var(--surface));
+}
+.hist-labels {
+  display: flex;
+  gap: 4px;
+  font-size: 10px;
+  color: var(--text-3);
+  margin-top: 4px;
+}
+.hist-labels span {
+  flex: 1;
+  text-align: center;
+}
+.hand-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  gap: 8px;
+}
+.hand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface);
+  cursor: pointer;
+  text-align: left;
+  min-height: 48px;
+  user-select: none;
+}
+.hand:hover {
+  border-color: var(--border-strong);
+}
+.hand.submitted {
+  border-color: color-mix(in srgb, var(--ok) 45%, transparent);
+  background: var(--ok-soft);
+}
+.hand.late {
+  border-color: color-mix(in srgb, var(--warn) 45%, transparent);
+  background: var(--warn-soft);
+}
+.hand.missing {
+  border-color: color-mix(in srgb, var(--danger) 45%, transparent);
+  background: var(--danger-soft);
+}
+.hand.excused {
+  border-color: color-mix(in srgb, var(--info) 40%, transparent);
+  background: var(--info-soft);
+}
+
+/* ---------- Tasks ---------- */
+.task {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 10px 16px;
+  border-bottom: 1px solid var(--border);
+}
+/* long lists: rows and cards off screen are not laid out until scrolled to (Notes 255 → 75 ms on a phone) */
+.task,
+.note-card {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 58px;
+}
+.note-card {
+  contain-intrinsic-size: auto 230px;
+}
+@media print {
+  .task,
+  .note-card {
+    content-visibility: visible;
+  }
+}
+.task:last-child {
+  border-bottom: 0;
+}
+.task .check {
+  width: 20px;
+  height: 20px;
+  border-radius: 6px;
+  border: 1.8px solid var(--border-strong);
+  background: var(--surface);
+  display: grid;
+  place-items: center;
+  flex: none;
+  margin-top: 1px;
+  padding: 0;
+  color: transparent;
+}
+.task .check:hover {
+  border-color: var(--accent);
+}
+.task.done .check {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-fg);
+}
+.task.done .title {
+  text-decoration: line-through;
+  color: var(--text-3);
+}
+.task .title {
+  font-weight: 550;
+  cursor: pointer;
+}
+.task .meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  font-size: 12px;
+  color: var(--text-3);
+  margin-top: 2px;
+}
+.prio {
+  width: 3px;
+  align-self: stretch;
+  border-radius: 3px;
+  flex: none;
+}
+.prio.high {
+  background: var(--danger);
+}
+.prio.medium {
+  background: var(--warn);
+}
+.prio.low {
+  background: transparent;
+}
+.quick-add {
+  display: flex;
+  gap: 8px;
+  padding: 12px;
+  border-bottom: 1px solid var(--border);
+}
+.quick-add input {
+  height: 40px;
+}

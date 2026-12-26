@@ -1,0 +1,121 @@
+/* Timetable */
+/* Timetable: the real week */
+.tt-table {
+  table-layout: fixed;
+  width: 100%;
+  min-width: calc(84px + var(--ttn, 5) * 150px);
+}
+.tt-table th.sticky-col {
+  width: 84px;
+}
+.tt-table th.tt-day {
+  text-align: left;
+  vertical-align: top;
+  font-weight: 600;
+  overflow: hidden;
+}
+.tt-table th.tt-day.today {
+  color: var(--accent-text);
+}
+.tt-table .tt-bell {
+  width: 84px;
+  vertical-align: top;
+  white-space: normal;
+}
+.tt-gap .tt-cell {
+  height: auto;
+}
+.tt-table .tt-bell .faint {
+  font-size: 11px;
+  font-weight: 500;
+}
+.tt-cell {
+  padding: 3px !important;
+  vertical-align: top;
+  height: var(--tt-h, 52px);
+  overflow: hidden;
+}
+.tt-cell.today,
+th.tt-day.today {
+  background: color-mix(in srgb, var(--accent) 7%, transparent);
+}
+.tt-cell.off,
+th.tt-day.off {
+  background: var(--surface-2);
+}
+.tt-off {
+  font-size: 11.5px;
+  font-weight: 500;
+  color: var(--text-3);
+  display: flex;
+  gap: 4px;
+  align-items: center;
+  margin-top: 2px;
+}
+.tt-allday {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+  margin-top: 4px;
+  font-size: 11.5px;
+  font-weight: 550;
+  padding: 2px 6px;
+  border-radius: 6px;
+  border: 0;
+  background: var(--warn-soft);
+  color: var(--warn-text);
+  text-align: left;
+  max-width: 100%;
+}
+.tt-allday.training {
+  background: color-mix(in srgb, #0f766e 15%, transparent);
+  color: #0f766e;
+}
+.ev.tt-ev {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1px;
+  width: 100%;
+  height: auto;
+  min-height: 44px;
+  text-align: left;
+  margin-bottom: 3px;
+  padding: 5px 7px;
+  font-size: 12.5px;
+}
+.ev.tt-ev .faint {
+  font-size: 11.5px;
+  max-width: 100%;
+}
+.ev.tt-ev .tt-time {
+  font-size: 10.5px;
+  color: var(--text-3);
+}
+.ev.tt-ev.cont {
+  min-height: 26px;
+  opacity: 0.75;
+}
+.ev.tt-ev.cancelled strong {
+  text-decoration: line-through;
+}
+@media (max-width: 640px) {
+  .tt-table {
+    min-width: calc(64px + var(--ttn, 5) * 128px);
+  }
+  .tt-table th.sticky-col {
+    width: 64px;
+  }
+  .tt-bell .faint span {
+    display: block;
+  }
+  .tt-bell .faint .dash {
+    display: none;
+  }
+}
+
+input.invalid {
+  border-color: var(--danger) !important;
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--danger) 18%, transparent);
+}

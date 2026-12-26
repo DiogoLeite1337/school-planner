@@ -1,0 +1,231 @@
+/* Computer: using a wide window; buttons under the mouse */
+.mb-4 {
+  margin-bottom: 4px;
+}
+@media (max-width: 640px) {
+  .ex-bar .select-inline {
+    flex: 1 1 90px;
+    min-width: 0;
+  }
+  .ex-bar :is(.btn, .seg) {
+    flex: none;
+  }
+  .ex-bar .seg button {
+    white-space: nowrap;
+  }
+}
+
+/* ---------- Computer: using a wide window (10.18) ----------
+   html[data-layout=fill] is the standard, html[data-wide] / [data-huge] come from applyLayout() in app.js (they know the content size). */
+.cr-all {
+  display: none;
+}
+.cr-fs button {
+  min-width: 36px;
+  font-weight: 700;
+}
+.cr-ln.flash,
+.cr-note.flash {
+  animation: crflash 1.4s ease-out;
+}
+@keyframes crflash {
+  0%,
+  40% {
+    background: color-mix(in srgb, var(--accent) 38%, transparent);
+  }
+}
+.width-demo {
+  display: flex;
+  gap: 4px;
+  justify-content: center;
+  width: 100%;
+  height: 44px;
+  padding: 7px;
+  border-radius: 8px;
+  background: var(--surface-3);
+}
+.width-demo b {
+  flex: 1;
+  border-radius: 4px;
+  background: var(--text-3);
+  opacity: 0.55;
+}
+.width-demo.center b {
+  flex: 0 0 13%;
+}
+@media (min-width: 821px) {
+  [data-layout='fill'] :is(.content, .subnav) {
+    max-width: 2240px;
+  }
+  [data-wide] .grid.auto {
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  }
+  [data-wide] .seat {
+    min-height: 86px;
+    font-size: 14px;
+  }
+  [data-layout='fill'] .app.teach-on .content {
+    max-width: 2100px;
+  }
+  [data-wide] .stu-grid {
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  }
+  [data-wide] .file-grid,
+  [data-wide] .hand-grid {
+    grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+  }
+  [data-wide] #view .table.gb th.sticky-col {
+    width: 300px;
+  }
+  [data-wide] .split {
+    display: grid;
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+    gap: 0 20px;
+    align-items: start;
+  }
+  [data-wide] .split.even {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  [data-wide] .split > div:only-child {
+    grid-column: 1/-1;
+  }
+  [data-wide] .split > div > .section-title:first-child {
+    margin-top: 0;
+  }
+  [data-wide] .pair-rows {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 20px;
+    align-items: start;
+  }
+  [data-wide] .flow-cols {
+    columns: 2;
+    column-gap: 20px;
+  }
+  [data-wide] .flow-cols > * {
+    break-inside: avoid;
+    padding-bottom: 10px;
+  }
+  [data-wide] .flow-cols > .card {
+    padding-bottom: 16px;
+  }
+  [data-wide] .flow-cols > section > .section-title {
+    margin-top: 4px;
+  }
+  [data-wide] .set-flow {
+    display: block;
+    columns: 2;
+    column-gap: 16px;
+  }
+  [data-wide] .set-flow > .card {
+    break-inside: avoid;
+    margin-bottom: 16px;
+  }
+  [data-wide] .tt-table th.sticky-col,
+  [data-wide] .tt-table .tt-bell {
+    width: 112px;
+  }
+  [data-wide] .ev {
+    font-size: 12.5px;
+  }
+  [data-wide] .ev .s {
+    font-size: 12px;
+  }
+  [data-wide] .month .md-cell {
+    min-height: calc((100vh / var(--zoom, 1) - 260px) / 6);
+  }
+  [data-wide] .help {
+    max-width: none;
+  }
+  [data-huge] .cr-grid {
+    grid-template: 'side main mark' auto/250px minmax(0, 1fr) 340px;
+  }
+  [data-huge] .cr-aside {
+    position: sticky;
+    top: calc(var(--topbar-h) + 10px);
+    max-height: calc(100vh / var(--zoom, 1) - var(--topbar-h) - 24px);
+    overflow: auto;
+  }
+  [data-huge] .cr-aside .cr-mark {
+    margin: 0;
+  }
+  [data-huge] .cr-aside .cr-who {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  [data-huge] .cr-aside .cr-who > .field:first-child {
+    grid-column: 1/-1;
+  }
+  [data-huge] .cr-aside .cr-steps {
+    grid-column: 1/-1;
+    justify-self: stretch;
+    justify-content: space-between;
+  }
+  [data-huge] .cr-aside textarea {
+    min-height: 140px;
+  }
+  [data-huge] .cr-all {
+    display: block;
+  }
+  .cr-all .section-title {
+    margin: 4px 0 6px;
+  }
+  .cr-jump {
+    display: flex;
+    gap: 10px;
+    width: 100%;
+    padding: 7px 8px;
+    border: 0;
+    border-radius: 8px;
+    background: none;
+    text-align: left;
+    font-size: 13px;
+    line-height: 1.4;
+    color: var(--text);
+  }
+  .cr-jump:hover {
+    background: var(--surface-2);
+  }
+  .cr-jump b {
+    flex: none;
+    min-width: 26px;
+    text-align: right;
+    color: var(--text-3);
+    font-variant-numeric: tabular-nums;
+  }
+  .cr-jump span {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+}
+
+/* ---------- Computer: buttons at the end of a row under the mouse (done, postpone) ---------- */
+.has-quick {
+  position: relative;
+}
+.row-quick {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 3;
+  display: flex;
+  gap: 6px;
+  padding: 4px;
+  border-radius: 12px;
+  background: var(--glass-solid, var(--surface));
+  box-shadow: -14px 0 14px 0 var(--glass-solid, var(--surface));
+}
+.row-quick .btn {
+  box-shadow: none;
+}
+.swiping > .row-quick {
+  display: none;
+}
+.cal-changes {
+  padding: 0 16px;
+  margin-top: 12px;
+}
+.menu .cal-changes .btn {
+  width: auto;
+  flex: none;
+}

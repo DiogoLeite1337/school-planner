@@ -1,0 +1,23 @@
+{
+  "name": "school-planner",
+  "private": true,
+  "version": "10.25.0",
+  "description": "School Planner",
+  "scripts": {
+    "build:web": "python3 build.py",
+    "lint": "eslint . && prettier --check src eslint.config.mjs",
+    "format": "eslint . --fix && prettier --write src eslint.config.mjs",
+    "test": "python3 build.py && python3 tests/run.py",
+    "tauri": "tauri",
+    "dev": "tauri dev",
+    "build": "tauri build"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@tauri-apps/cli": "^2",
+    "esbuild": "^0.28.2",
+    "eslint": "^10.17.0",
+    "globals": "^17.15.1",
+    "prettier": "^3.10.3"
+  }
+}

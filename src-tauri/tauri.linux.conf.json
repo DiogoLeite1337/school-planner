@@ -1,0 +1,17 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "app": {
+    "windows": [
+      {
+        "label": "main",
+        "title": "School Planner",
+        "width": 1360,
+        "height": 860,
+        "minWidth": 380,
+        "minHeight": 520,
+        "center": true,
+        "dragDropEnabled": true
+      }
+    ]
+  }
+}

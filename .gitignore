@@ -1,0 +1,29 @@
+# build output
+/src-tauri/target/
+/src-tauri/gen/
+/node_modules/
+/dist/
+/School-Planner.html
+*.apk
+*.jks
+*.keystore
+# never commit templates, packs or programmes of a teacher
+/pack/
+/templates/
+*odeles*.zip
+*orlagen*.zip
+*emplates*.zip
+reference*.json
+# never commit personal data: start files, backups, exports, keys
+*Start*.json
+planner-backup-*.json
+planner-data*
+*.spenc
+*.key
+.env
+/tests/shots/
+/tests/out/
+__pycache__/
+/shots/
+/out/
+real_state.json

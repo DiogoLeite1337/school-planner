@@ -1,0 +1,369 @@
+/* Date strip, swiped rows, pages that slide */
+.strip-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+.day-strip {
+  position: relative;
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+  margin: 0 -12px 12px;
+  padding: 2px 12px;
+}
+.day-strip::-webkit-scrollbar {
+  display: none;
+}
+.day-strip button {
+  flex: 0 0 54px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1px;
+  padding: 7px 0 6px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text-2);
+}
+.day-strip button.mon:not(:first-child) {
+  margin-left: 10px;
+}
+.day-strip small {
+  font-size: 11.5px;
+}
+.day-strip strong {
+  font-size: 17px;
+  color: var(--text);
+}
+.day-strip i {
+  display: flex;
+  gap: 3px;
+  height: 5px;
+  margin-top: 2px;
+}
+.day-strip i b {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--text-3);
+}
+.day-strip i b.t {
+  background: #14b8a6;
+}
+.day-strip i b.e {
+  background: var(--danger);
+}
+.day-strip button.off:not(.on) {
+  opacity: 0.55;
+}
+.day-strip button.today {
+  border-color: var(--accent-text);
+}
+.day-strip button.today strong {
+  color: var(--accent-text);
+}
+.day-strip button.on {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-fg);
+}
+.day-strip button.on strong {
+  color: var(--accent-fg);
+}
+.day-strip button.on i b.l {
+  background: var(--accent-fg);
+  opacity: 0.75;
+}
+.day-strip button.on i b:not(.l) {
+  box-shadow: 0 0 0 1.5px var(--accent-fg);
+}
+.cal-toolbar.with-strip [data-a='calNav'] {
+  display: none;
+}
+.cal-note {
+  align-items: center;
+}
+.cal-note > .row {
+  flex: none;
+}
+@media (max-width: 640px) {
+  .cal-note {
+    flex-wrap: wrap;
+  }
+  .cal-note > .row {
+    width: 100%;
+    justify-content: flex-end;
+  }
+}
+
+/* ---------- Rows that are swiped: right = done, left = postpone ---------- */
+[data-swipe] {
+  touch-action: pan-y;
+}
+.swiping {
+  position: relative;
+  content-visibility: visible !important;
+  z-index: 1;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.swipe-back {
+  transition: transform 0.16s ease-out;
+}
+.swipe-back > .swipe-act {
+  transition: width 0.16s ease-out;
+}
+.swipe-clip {
+  overflow: hidden;
+}
+.swipe-act {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  overflow: hidden;
+  white-space: nowrap;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 650;
+  opacity: 0.72;
+}
+.swipe-act.right {
+  right: 100%;
+  padding-left: 18px;
+}
+.swipe-act.left {
+  left: 100%;
+  padding-right: 18px;
+  flex-direction: row-reverse;
+}
+.swipe-act:not(.ok):not(.later):not(.undo) {
+  display: none;
+}
+.swipe-act.ok {
+  background: #15803d;
+}
+.swipe-act.later {
+  background: #b45309;
+}
+.swipe-act.undo {
+  background: #52525b;
+}
+.swipe-act.ready {
+  opacity: 1;
+}
+/* phones, also with bigger content: a long button wraps its text instead of leaving the screen */
+@media (max-width: 820px) {
+  #view :is(.btn, label.btn):not(.icon-btn) {
+    max-width: 100%;
+    height: auto;
+    min-height: 40px;
+    white-space: normal;
+    text-align: center;
+  }
+  #view .btn.sm {
+    min-height: 36px;
+  }
+  #view .sticky-col .btn {
+    text-align: left !important;
+    justify-content: flex-start;
+    white-space: nowrap !important;
+  }
+  #view .toolbar > .select-inline {
+    flex: 1 1 40%;
+    min-width: 0;
+  }
+  #view .toolbar > .search {
+    flex: 1 1 100%;
+  }
+  #view .btn.xs {
+    min-height: 28px;
+  }
+  #view .plan-table td {
+    overflow-wrap: anywhere;
+  }
+  #view .plan-table td > *,
+  #view .plan-table td input {
+    min-width: 0;
+    max-width: 100%;
+  }
+  .zoom-ctl {
+    flex-wrap: wrap;
+  }
+}
+/* undo / redo next to the search */
+.hist-btns {
+  display: flex;
+  flex: none;
+}
+.hist-btns .icon-btn[disabled] {
+  opacity: 0.32;
+  pointer-events: none;
+}
+@media (max-width: 820px) {
+  .hist-btns .icon-btn {
+    width: 38px;
+  }
+  .topbar {
+    gap: 4px;
+  }
+  .topbar .search-btn {
+    margin-left: 2px;
+  }
+}
+/* apps on the phone: no scroll bars, the finger is enough */
+.is-android,
+.is-android * {
+  scrollbar-width: none !important;
+}
+.is-android::-webkit-scrollbar,
+.is-android *::-webkit-scrollbar {
+  display: none !important;
+}
+.menu.notif-panel button.check {
+  width: 20px;
+  height: 20px;
+  min-height: 0;
+  padding: 0;
+  border: 1.8px solid var(--border-strong);
+  border-radius: 6px;
+  background: var(--surface);
+  color: transparent;
+  justify-content: center;
+  flex: none;
+}
+.menu.notif-panel button.tl-done {
+  width: 28px;
+  height: 28px;
+  min-height: 0;
+  padding: 0;
+  border: 1.5px solid var(--border-strong);
+  border-radius: 50%;
+  background: var(--surface);
+  color: var(--text-3);
+  justify-content: center;
+  flex: none;
+}
+.menu.notif-panel button.check svg.i,
+.menu.notif-panel button.tl-done svg.i {
+  width: 15px;
+  height: 15px;
+}
+.menu.notif-panel .list-row {
+  border-radius: 0;
+  width: auto;
+}
+.menu.notif-panel .task,
+.menu.notif-panel .list-row {
+  padding-left: 14px;
+}
+.menu.notif-panel .task .title {
+  font-size: 14.5px;
+}
+.menu.notif-panel:not(.sheet) {
+  max-height: calc(76vh / var(--zoom, 1));
+}
+
+/* ---------- Day to day: only this part slides (pager.js) ---------- */
+.pager {
+  position: relative;
+  --side: 0px;
+}
+.pager,
+[data-page-slide] {
+  display: flow-root;
+}
+[data-page-slide] {
+  touch-action: pan-y pinch-zoom;
+}
+.pager.paging {
+  overflow-x: clip;
+}
+.paging > [data-page-slide] {
+  will-change: transform;
+}
+.page-next {
+  position: absolute;
+  top: 0;
+  left: var(--side);
+  right: var(--side);
+}
+.page-run > [data-page-slide] {
+  transition: transform var(--page-ms, 240ms) cubic-bezier(0.22, 0.8, 0.3, 1);
+}
+@media (max-width: 820px) {
+  .pager {
+    --side: 12px;
+    margin: 0 -12px;
+    padding: 0 12px;
+  }
+  .rep-list {
+    margin: 0 -12px;
+    padding: 0 12px;
+  }
+}
+/* narrow top bar (tablet, larger content size): the texts beside the icons go first, the title and the buttons stay whole */
+@media (min-width: 821px) {
+  .topbar {
+    container: topbar/inline-size;
+  }
+  .topbar > :not(.topbar-title, .search-btn) {
+    flex: none;
+  }
+  .search-btn {
+    flex: 0 1 auto;
+  }
+  @container topbar (max-width:820px) {
+    .save-state .label {
+      display: none;
+    }
+  }
+  @container topbar (max-width:720px) {
+    .search-btn {
+      min-width: 38px;
+      flex: none;
+    }
+    .search-btn .label,
+    .search-btn .kbd {
+      display: none;
+    }
+  }
+  @container topbar (max-width:560px) {
+    .topbar .btn.primary > span {
+      display: none;
+    }
+    #themeBtn {
+      display: none;
+    }
+  }
+}
+/* long German words in a card's title break instead of pushing the button out */
+@media (max-width: 640px) {
+  .card-head h3 {
+    min-width: 0;
+    flex: 1 1 0;
+    overflow-wrap: anywhere;
+    hyphens: auto;
+  }
+  /* several buttons next to the title: they go below it when there is no room */
+  .card-head:has(> .row.wrap) {
+    flex-wrap: wrap;
+  }
+  .card-head:has(> .row.wrap) h3 {
+    flex-basis: 9em;
+  }
+  .card-head > :is(.btn, .icon-btn, .badge) {
+    flex: none;
+  }
+  .kpi {
+    overflow-wrap: anywhere;
+    hyphens: auto;
+  }
+}

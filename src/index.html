@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#eceef1" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="School Planner" />
+    <meta
+      name="description"
+      content="School Planner: calendar, timetable, lesson plans, gradebook, programmes, code review, Scratch viewer, IFEN stage — offline in your browser."
+    />
+    <title>School Planner</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230f766e'/%3E%3Cpath d='M20 24h24M20 32h24M20 40h14' stroke='white' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E"
+    />
+    <script>
+      /* Only the scripts of the planner itself may run: whatever a file, a calendar or a hand-in brings along stays text.
+         The one exception is the frame of “Run scripts” (runHtml): it runs a student's page, but without access to any data (origin 'null' = the frame is locked). */
+      if (top !== self && origin === 'null' && location.hash === '#sp-run') {
+        addEventListener('message', function (e) {
+          if (e.source === parent && e.data && 'spRun' in e.data)
+            location.replace(URL.createObjectURL(new Blob([e.data.spRun], { type: 'text/html' })));
+        });
+        parent.postMessage('sp-run', '*');
+        document.write('<plaintext style="display:none">'); /* the rest of this page is not needed there */
+      } else {
+        var csp = document.createElement('meta');
+        csp.httpEquiv = 'Content-Security-Policy';
+        csp.content = __CSP__;
+        document.head.appendChild(csp);
+      }
+      /* the first picture already has the right colours (no white flash in dark mode) */
+      try {
+        var o = JSON.parse(localStorage.getItem('sp-start') || '{}'),
+          d = o.theme === 'dark' || (o.theme !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches),
+          h = document.documentElement;
+        h.dataset.theme = d ? 'dark' : 'light';
+        h.style.background = (o.bg || ['#eceef1', '#0d0e10'])[d ? 1 : 0];
+        addEventListener('DOMContentLoaded', function () {
+          h.style.background = '';
+        });
+      } catch (e) {}
+    </script>
+    <style>
+      /*__CSS__*/
+    </style>
+  </head>
+  <body>
+    <noscript><p style="padding: 24px; font-family: sans-serif">This planner needs JavaScript.</p></noscript>
+    <div style="display: grid; place-items: center; height: 100vh; font: 14px system-ui; color: #8e8e96">Loading…</div>
+    <script>
+      /*__JS__*/
+    </script>
+  </body>
+</html>

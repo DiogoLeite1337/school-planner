@@ -1,0 +1,393 @@
+/* Phones, tablets: lists, sheets, bigger targets */
+/* dropdown lists in the planner's style (touch.js replaces the system picker) */
+.menu.sel-menu {
+  padding: 5px;
+  display: flex;
+  flex-direction: column;
+  max-width: min(460px, calc(100vw - 16px));
+}
+.menu.sel-menu .sel-list {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  min-height: 0;
+  flex: 1;
+}
+.menu.sel-menu button {
+  justify-content: space-between;
+}
+.menu.sel-menu button span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.menu.sel-menu button.on {
+  background: var(--accent-soft);
+  color: var(--accent-text);
+  font-weight: 600;
+}
+.menu.sel-menu button.on svg {
+  color: var(--accent-text);
+}
+.menu.sel-menu button[disabled] {
+  opacity: 0.45;
+  cursor: default;
+}
+.menu:focus {
+  outline: none;
+}
+.menu.sel-menu button:focus-visible,
+.menu button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+.menu.sel-menu button[hidden],
+.menu [data-grp][hidden] {
+  display: none;
+}
+.sel-search {
+  position: relative;
+  padding: 2px 2px 6px;
+  flex: none;
+}
+.sel-search svg {
+  position: absolute;
+  left: 12px;
+  top: calc(50% - 2px);
+  transform: translateY(-50%);
+  color: var(--text-3);
+}
+.sel-search input {
+  height: 34px;
+  padding-left: 32px;
+}
+select[aria-expanded='true'] {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+.menu button.on {
+  background: var(--accent-soft);
+  color: var(--accent-text);
+}
+.menu {
+  display: flex;
+  flex-direction: column;
+}
+.menu > .sep,
+.menu > .menu-title {
+  flex: none;
+}
+/* bottom sheet (phones): menus, dropdowns */
+.menu-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 209;
+  background: rgba(9, 9, 11, 0.38);
+  animation: fade 0.14s ease-out;
+  -webkit-tap-highlight-color: transparent;
+}
+.menu.sheet {
+  left: 0;
+  right: 0;
+  bottom: 0;
+  top: auto;
+  width: 100%;
+  max-width: none;
+  min-width: 0;
+  border-radius: 20px 20px 0 0;
+  border-bottom: 0;
+  padding: 4px 10px calc(12px + var(--safe-b));
+  max-height: min(calc(80dvh / var(--zoom, 1)), calc(calc(100dvh / var(--zoom, 1)) - 56px - var(--safe-t)));
+  animation: up 0.22s cubic-bezier(0.2, 0.8, 0.2, 1);
+  box-shadow: 0 -10px 40px rgba(0, 0, 0, 0.18);
+}
+.menu.sheet .sheet-grip {
+  flex: none;
+  width: 40px;
+  height: 4px;
+  border-radius: 4px;
+  background: var(--border-strong);
+  margin: 6px auto 6px;
+}
+.menu.sheet .sheet-title {
+  flex: none;
+  font-weight: 650;
+  font-size: 15px;
+  padding: 4px 12px 8px;
+  color: var(--text);
+}
+.menu.sheet button,
+.menu.sheet a {
+  min-height: 50px;
+  font-size: 15.5px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  gap: 12px;
+}
+.menu.sheet button svg.i.sm,
+.menu.sheet a svg.i.sm {
+  width: 19px;
+  height: 19px;
+}
+.menu.sheet .menu-title {
+  padding: 12px 14px 4px;
+  font-size: 11.5px;
+}
+.menu.sheet .sep {
+  margin: 6px 4px;
+}
+.menu.sheet .sel-search {
+  padding: 2px 2px 8px;
+}
+.menu.sheet .sel-search input {
+  height: 44px;
+  font-size: 16px !important;
+  border-radius: 12px;
+}
+.menu.sheet .check-row {
+  min-height: 44px;
+}
+/* touch screens: bigger targets, no hover leftovers, no text callouts on long press */
+@media (pointer: coarse) {
+  .btn {
+    min-height: 40px;
+  }
+  .btn.sm {
+    height: 36px;
+    min-height: 36px;
+  }
+  .btn.xs {
+    height: 32px;
+    min-height: 32px;
+  }
+  .icon-btn {
+    width: 40px;
+    height: 40px;
+  }
+  .icon-btn.sm {
+    width: 36px;
+    height: 36px;
+  }
+  .seg button {
+    height: 34px;
+    padding: 0 13px;
+  }
+  .chip {
+    height: 34px;
+  }
+  .chip.xs {
+    height: 30px;
+  }
+  input[type='checkbox'],
+  input[type='radio'] {
+    width: 20px;
+    height: 20px;
+  }
+  .check-row {
+    min-height: 40px;
+  }
+  .check[data-a='toggleTask'] {
+    position: relative;
+  }
+  .check[data-a='toggleTask']::after {
+    content: '';
+    position: absolute;
+    inset: -11px;
+  }
+  .menu button,
+  .menu a {
+    min-height: 44px;
+  }
+  .tab {
+    padding: 12px 14px;
+  }
+  .nav-item {
+    min-height: 44px;
+  }
+  .table select.cell,
+  .table input.cell {
+    height: 36px;
+  }
+  button,
+  a,
+  [data-a],
+  .ev,
+  .pill,
+  .mpill,
+  .file-card,
+  [data-drag] {
+    -webkit-tap-highlight-color: transparent;
+  }
+  [data-drag],
+  .time-grid .ev {
+    -webkit-touch-callout: none;
+    -webkit-user-select: none;
+    user-select: none;
+  }
+  .btn:active,
+  .icon-btn:active,
+  .chip:active,
+  button.list-row:active,
+  a.list-row:active,
+  .menu button:active,
+  .palette-item:active {
+    background: var(--surface-3);
+  }
+  .btn.primary:active {
+    background: color-mix(in srgb, var(--accent) 82%, #000);
+  }
+}
+/* long-press drag (touch) */
+.touch-ghost {
+  position: fixed !important;
+  z-index: 300;
+  pointer-events: none;
+  opacity: 0.92;
+  transform: scale(1.04) rotate(-1deg);
+  box-shadow: var(--shadow-lg) !important;
+  border-radius: 10px;
+  max-height: 72px;
+  overflow: hidden;
+  background: var(--surface);
+}
+body.touch-dragging {
+  -webkit-user-select: none;
+  user-select: none;
+}
+body.touch-dragging .drop-over {
+  outline: 2px solid var(--accent) !important;
+  outline-offset: -2px;
+  background: var(--accent-soft) !important;
+}
+.time-grid .ev.dragging {
+  box-shadow: var(--shadow-lg);
+  z-index: 20;
+  opacity: 0.95;
+}
+/* QR scanner */
+.qr-modal .modal-body {
+  padding-top: 4px;
+}
+.qr-cam {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1/1;
+  max-height: min(62vh, 520px);
+  margin: 0 auto;
+  border-radius: 16px;
+  overflow: hidden;
+  background: #0b0b0e;
+}
+.qr-cam video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.qr-frame {
+  position: absolute;
+  inset: 14%;
+  pointer-events: none;
+}
+.qr-frame i {
+  position: absolute;
+  width: 26%;
+  height: 26%;
+  border: 4px solid #fff;
+  filter: drop-shadow(0 0 3px rgba(0, 0, 0, 0.5));
+}
+.qr-frame i:nth-child(1) {
+  left: 0;
+  top: 0;
+  border-right: 0;
+  border-bottom: 0;
+  border-top-left-radius: 14px;
+}
+.qr-frame i:nth-child(2) {
+  right: 0;
+  top: 0;
+  border-left: 0;
+  border-bottom: 0;
+  border-top-right-radius: 14px;
+}
+.qr-frame i:nth-child(3) {
+  left: 0;
+  bottom: 0;
+  border-right: 0;
+  border-top: 0;
+  border-bottom-left-radius: 14px;
+}
+.qr-frame i:nth-child(4) {
+  right: 0;
+  bottom: 0;
+  border-left: 0;
+  border-top: 0;
+  border-bottom-right-radius: 14px;
+}
+.qr-msg {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 24px;
+  text-align: center;
+  color: #e4e4e7;
+  font-size: 14px;
+  background: rgba(11, 11, 14, 0.72);
+}
+.qr-msg[hidden] {
+  display: none;
+}
+.qr-note {
+  position: absolute;
+  left: 50%;
+  bottom: 14px;
+  transform: translateX(-50%);
+  background: rgba(0, 0, 0, 0.72);
+  color: #fff;
+  font-size: 13px;
+  padding: 7px 12px;
+  border-radius: 99px;
+  white-space: nowrap;
+  max-width: 92%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.qr-note[hidden] {
+  display: none;
+}
+.qr-msg.err svg {
+  color: #fca5a5;
+}
+.qr-msg .btn {
+  color: var(--text);
+}
+.qr-hint {
+  font-size: 12.5px;
+  margin: 10px 2px 0;
+  text-align: center;
+}
+@media (max-width: 820px) {
+  .qr-modal .modal-foot {
+    flex-wrap: wrap;
+  }
+  .qr-modal .modal-foot .btn {
+    flex: 1 1 calc(50% - 8px);
+  }
+}
+.tr-code {
+  white-space: pre-wrap;
+}
+
+/* touch-only devices (phones, tablets without mouse): no keyboard hints */
+html.touch-only .kbd {
+  display: none !important;
+}
+/* Android has no folder upload: only “Choose files” */
+html.is-android .btn:has(> input[webkitdirectory]),
+html.is-android label:has(> input[webkitdirectory]) {
+  display: none !important;
+}

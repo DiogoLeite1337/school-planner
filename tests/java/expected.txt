@@ -1,0 +1,2197 @@
+=== arrays.java
+OK
+11.5 14.0 Lea
+-1 0 3 5 9 5
+7
+ab3c
+[7, 99, 1, 9, 16] 5 true 4false
+132
+true -1
+Lea;Tom;
+true false true true
+1.0 10 112
+[[x]]
+2.75 [2.5, 3.0]
+ka4
+
+=== basics.java
+OK
+13.5
+false true
+Rectangle 3.3000000000000003 x 4.95
+Nombre : 2
+3 1 3.5 3.5 972
+-3 -1 1 -1.5
+10.0 0 12000000000 -1294967296 4464 -56
+d 101 e 100
+3x12c1.0truenull
+0.30000000000000004
+1.0E7 1.0E-5 1.23456789123E8 0.001 33.333333333333336 0.33333334
+-2147483648
+0.0 0
+
+=== loops.java
+OK
+1: 1 false 1 1 1 0 insuffisant
+6: 6 false 720 21 1 8 insuffisant
+11: 1 true 39916800 66 2 14 insuffisant
+16: 4 false 20922789888000 136 2 4 insuffisant
+21: 3 false -4249290049419214848 231 2 7 insuffisant
+26: 2 false -1569523520172457984 351 2 10 insuffisant
+31: 1 true 4999213071378415616 496 2 106 suffisant
+36: 12 false 9003737871877668864 666 2 21 suffisant
+41: 1 true -2894979756195840000 861 2 109 bien
+46: 2 false 1150331055211806720 1081 2 16 bien
+51: 3 false -162551799050403840 1326 2 24 très bien
+56: 4 false 6908521828386340864 1596 2 19 très bien
+61: 1 true 3098476543630901248 1891 2 19 très bien
+*
+**
+***
+****
+1,2,4,5,6,
+0 9 16 21 24 
+
+=== oop.java
+EX ArrayIndexOutOfBoundsException 73
+Cercle.init 0.0
+Base.init bleu
+Cercle.init 0.0
+1:cercle=12.566370614359172 12.566370614359172
+[2:carre rouge=9.0] 9.0
+3:cercle=0.7853981633974483 0.7853981633974483
+22.35176877775662
+22.5 truefalse
+10 3 610
+int
+long
+double
+char
+Object
+Integer
+int
+double
+10 2 grand2119-1180-515
+oui
+2
+g6.5
+3 -2 1.4142135623730951 32.54.01-2.02.01024.01.4142135623730951125
+Infinity NaN 09223372036854775807-2147483648A0.10.10000000149011612
+274877906944 2 truetruetrue9223372036854775807
+55 162
+0.4714286 1.6777216E7 Infinity 0.001
+deux
+
+=== strings.java
+OK
+false true true true
+ruojnob BONJOUR jour onj3-1
+true true false true b0nj0urbienjour
+1 -1 true x|
+209 ctruetrue
+3.5true-42150.07
+3.14|   42|42   |00042|x|y|3|1,234,567|  -1.500|true|%|ff
+1.01 0.3 0.000
+eurt0.2ba110
+nullxtrue
+3
+un
+deux
+été ça 'x' "y" \ 	|19é
+38 a,bc-1
+
+=== b1 int x = 3.5;
+ERR 4:prob.found.req
+=== b2 int x = 5
+ERR 4:expected
+=== b3 double d = 5; int i = d;
+ERR 4:prob.found.req
+=== b4 String s = 5;
+ERR 4:prob.found.req
+=== b5 int x; System.out.println(x);
+ERR 4:var.might.not.have.been.initialized
+=== b6 int x; if (args.length == 0) x = 1; System.out.println(x);
+ERR 4:var.might.not.have.been.initialized
+=== b7 int x; if (args.length == 0) x = 1; else x = 2; System.out.println(x);
+OK
+1
+
+=== b8 int x; while (true) { x = 1; break; } System.out.println(x);
+OK
+1
+
+=== b9 int x; for (;;) { if (args.length > 5) break; x = 3; if (x == 3) break; } System.out.print
+OK
+1
+
+=== b10 int x; for (int i = 0; i < 3; i++) x = i; System.out.println(x);
+ERR 4:var.might.not.have.been.initialized
+=== b11 boolean b; if (args.length == 0 && (b = true)) System.out.println(b);
+OK
+true
+
+=== b12 boolean b; if (args.length == 0 || (b = true)) System.out.println(b);
+ERR 4:var.might.not.have.been.initialized
+=== b13 boolean b; if (!(args.length == 0) || !(b = true)) System.out.println(1); else System.out.
+OK
+true
+
+=== b14 int x; x++;
+ERR 4:var.might.not.have.been.initialized
+=== b15 int x = 1; int x = 2;
+ERR 4:already.defined
+=== b16 int x = 1; { int x = 2; }
+ERR 4:already.defined
+=== b17 { int x = 2; } int x = 1; System.out.println(x);
+OK
+1
+
+=== b18 for (int i = 0; i < 2; i++) { } for (int i = 0; i < 2; i++) { System.out.println(i); }
+OK
+0
+1
+
+=== b19 return; System.out.println(1);
+ERR 4:unreachable.stmt
+=== b20 return 5;
+ERR 4:prob.found.req
+=== b21 while (true) { } System.out.println(1);
+ERR 4:unreachable.stmt
+=== b22 while (false) { System.out.println(1); }
+ERR 4:unreachable.stmt
+=== b23 for (;false;) { System.out.println(1); }
+ERR 4:unreachable.stmt
+=== b24 if (false) { System.out.println(1); }
+OK
+
+=== b25 do { System.out.println(7); } while (false);
+OK
+7
+
+=== b26 do { break; } while (true); System.out.println(2);
+OK
+2
+
+=== b27 break;
+ERR 4:break.outside.switch.loop
+=== b28 continue;
+ERR 4:cont.outside.loop
+=== b29 int x = 5; x + 1;
+ERR 4:not.stmt
+=== b30 int x = 5; x == 5;
+ERR 4:not.stmt
+=== b31 5;
+ERR 4:not.stmt
+=== b32 "a";
+ERR 4:not.stmt
+=== b33 int x = 5; if (x = 5) { }
+ERR 4:prob.found.req
+=== b34 int x = 5; if (x) { }
+ERR 4:prob.found.req
+=== b35 int x = 5; while (x) { }
+ERR 4:prob.found.req
+=== b36 String s = "a"; if (s == 5) { }
+ERR 4:operator.cant.be.applied.1
+=== b37 String s = "a"; int n = s.length;
+ERR 4:cant.resolve.location
+=== b38 String s = "a"; int n = s.lenght();
+ERR 4:cant.resolve.location.args
+=== b39 String s = "a"; s.foo();
+ERR 4:cant.resolve.location.args
+=== b40 String s = "a"; System.out.println(s - 1);
+ERR 4:operator.cant.be.applied.1
+=== b41 String s = "a"; s++;
+ERR 4:operator.cant.be.applied
+=== b42 String s = 'abc';
+ERR 4:unclosed.char.lit 4:unclosed.char.lit 4:not.stmt
+=== b43 char c = "a";
+ERR 4:prob.found.req
+=== b44 char c = 'a'; int i = c; c = i;
+ERR 4:prob.found.req
+=== b45 char c = 65; System.out.println(c);
+OK
+A
+
+=== b46 char c = 70000;
+ERR 4:prob.found.req
+=== b47 byte b = 200;
+ERR 4:prob.found.req
+=== b48 byte b = 100; b = b + 1;
+ERR 4:prob.found.req
+=== b49 byte b = 100; b += 100; System.out.println(b);
+OK
+-56
+
+=== b50 short s = 1; s = s * 2;
+ERR 4:prob.found.req
+=== b51 final int A = 5; byte b = A; System.out.println(b);
+OK
+5
+
+=== b52 int A = 5; byte b = A;
+ERR 4:prob.found.req
+=== b53 final int A = 5; A = 6;
+ERR 4:cant.assign.val.to.var
+=== b54 final int A; A = 5; A = 6;
+ERR 4:var.might.already.be.assigned
+=== b55 long l = 5; int i = l;
+ERR 4:prob.found.req
+=== b56 long l = 3000000000;
+ERR 4:int.number.too.large
+=== b57 int i = 2147483648;
+ERR 4:int.number.too.large
+=== b58 int i = -2147483648; System.out.println(i);
+OK
+-2147483648
+
+=== b59 int i = 010 + 0x1F + 0b11; System.out.println(i);
+OK
+42
+
+=== b60 int i = 09;
+ERR 4:expected
+=== b61 float f = 1.5;
+ERR 4:prob.found.req
+=== b62 float f = 1; f = f * 2; System.out.println(f);
+OK
+2.0
+
+=== b63 float f = 1.5f * 2.0;
+ERR 4:prob.found.req
+=== b64 double d = 1 / 0; 
+EX ArithmeticException 4
+
+=== b65 int i = 1 % 0;
+EX ArithmeticException 4
+
+=== b66 System.out.println(1.0 / 0 + " " + -1 / 0.0 + " " + 0.0 / 0);
+OK
+Infinity -Infinity NaN
+
+=== b67 int[] t = new int[3]; t[3] = 1;
+EX ArrayIndexOutOfBoundsException 4
+
+=== b68 int[] t = new int[-1];
+EX NegativeArraySizeException 4
+
+=== b69 int[] t = {1, 2}; t = {3};
+ERR 4:illegal.start.of.expr 4:not.stmt 4:expected
+=== b70 int[] t = {1, 2.5};
+ERR 4:prob.found.req
+=== b71 int[] t = new int[2]{1, 2};
+ERR 4:illegal.array.creation.both.dimension.and.initialization
+=== b72 int[] t = new int[]{1, 2}; System.out.println(t[1]);
+OK
+2
+
+=== b73 int[] t = {1}; System.out.println(t.length());
+ERR 4:cant.resolve.location.args
+=== b74 int[] t = {1}; t.length = 3;
+ERR 4:cant.assign.val.to.var
+=== b75 int t[] = {1, 2}, u = 5; System.out.println(t[0] + u);
+OK
+6
+
+=== b76 int[] t = null; System.out.println(t[0]);
+EX NullPointerException 4
+
+=== b77 String s = null; System.out.println(s.length());
+EX NullPointerException 4
+
+=== b78 System.out.println("abc".charAt(5));
+EX StringIndexOutOfBoundsException 4
+
+=== b79 System.out.println("abc".substring(2, 1));
+EX StringIndexOutOfBoundsException 4
+
+=== b80 System.out.println(Integer.parseInt("x"));
+EX NumberFormatException 4
+
+=== b81 System.out.println(Integer.parseInt("99999999999"));
+EX NumberFormatException 4
+
+=== b82 Object o = "x"; Integer i = (Integer) o;
+EX ClassCastException 4
+
+=== b83 Object o = 5; int i = (int) o; System.out.println(i + 1);
+OK
+6
+
+=== b84 Object o = 5; double i = (double) o;
+EX ClassCastException 4
+
+=== b85 Integer i = null; int k = i;
+EX NullPointerException 4
+
+=== b86 Integer i = 5; double d = i; System.out.println(d);
+OK
+5.0
+
+=== b87 Double d = 5;
+ERR 4:prob.found.req
+=== b88 Double d = 5.0; int i = d;
+ERR 4:prob.found.req
+=== b89 double d = Integer.valueOf(3); System.out.println(d);
+OK
+3.0
+
+=== b90 Long l = 5;
+ERR 4:prob.found.req
+=== b91 Long l = 5L; System.out.println(l.equals(5) + " " + l.equals(5L));
+OK
+false true
+
+=== b92 Integer a = 5; a++; a += 2; System.out.println(a);
+OK
+8
+
+=== b93 boolean b = 1;
+ERR 4:prob.found.req
+=== b94 boolean b = true; int i = b;
+ERR 4:prob.found.req
+=== b95 boolean b = true; System.out.println(b + 1);
+ERR 4:operator.cant.be.applied.1
+=== b96 boolean b = true && 1;
+ERR 4:operator.cant.be.applied.1
+=== b97 boolean b = !5;
+ERR 4:operator.cant.be.applied
+=== b98 int i = -true;
+ERR 4:operator.cant.be.applied
+=== b99 System.out.println(1 < 2 < 3);
+ERR 4:operator.cant.be.applied.1
+=== b100 System.out.println(1 == 1 == true);
+OK
+true
+
+=== b101 int i = 5; System.out.println(i++ + i++ + " " + i);
+OK
+11 7
+
+=== b102 int i = 5; i = i++; System.out.println(i);
+OK
+5
+
+=== b103 int i; i = 5; System.out.println(i);
+OK
+5
+
+=== b104 System.out.printn(1);
+ERR 4:cant.resolve.location.args
+=== b105 System.out.println(1, 2);
+ERR 4:cant.apply.symbols
+=== b106 System.out.print();
+ERR 4:cant.apply.symbols
+=== b107 system.out.println(1);
+ERR 4:doesnt.exist
+=== b108 Sytem.out.println(1);
+ERR 4:doesnt.exist
+=== b109 System.out.println(foo);
+ERR 4:cant.resolve.location
+=== b110 System.out.println(foo());
+ERR 4:cant.resolve.location.args
+=== b111 foo();
+ERR 4:cant.resolve.location.args
+=== b112 Math.foo(1);
+ERR 4:cant.resolve.location.args
+=== b113 System.out.println(Math.pi);
+ERR 4:cant.resolve.location
+=== b114 System.out.println(Math.sqrt("4"));
+ERR 4:prob.found.req
+=== b115 System.out.println(Math.max(1, 2, 3));
+ERR 4:cant.apply.symbols
+=== b116 System.out.println(Math.pow(2, 3) + Math.PI);
+OK
+11.141592653589793
+
+=== b117 int i = Math.pow(2, 3);
+ERR 4:prob.found.req
+=== b118 int i = Math.round(2.5);
+ERR 4:prob.found.req
+=== b119 int i = Math.round(2.5f); System.out.println(i);
+OK
+3
+
+=== b120 int i = (int) Math.round(2.5); System.out.println(i);
+OK
+3
+
+=== b121 int i = Math.sqrt(4);
+ERR 4:prob.found.req
+=== b122 long l = Math.round(2.5); System.out.println(l);
+OK
+3
+
+=== b123 int i = 5 System.out.println(i);
+ERR 4:expected
+=== b124 int i = 5;; System.out.println(i);
+OK
+5
+
+=== b125 int i = (5; System.out.println(i);
+ERR 4:expected
+=== b126 System.out.println("abc);
+ERR 4:unclosed.str.lit
+=== b127 System.out.println("abc" + );
+ERR 4:illegal.start.of.expr
+=== b128 if (1 == 1 { }
+ERR 4:expected
+=== b129 if (1 == 1) { System.out.println(1); } else { System.out.println(2); } else { }
+ERR 4:else.without.if
+=== b130 if (1 == 1); { System.out.println(1); }
+OK
+1
+
+=== b131 if (1 == 1) int x = 5;
+ERR 4:variable.not.allowed
+=== b132 for (int i = 0, i < 3, i++) { }
+ERR 4:expected 4:illegal.start.of.type
+=== b133 for (int i = 0; i < 3; i++ { }
+ERR 4:expected
+=== b134 for (int i = 0; i < 3; i + 1) { }
+ERR 4:not.stmt
+=== b135 for (i = 0; i < 3; i++) { }
+ERR 4:cant.resolve.location 4:cant.resolve.location 4:cant.resolve.location
+=== b136 int i; for (i = 0; i < 3; i++) ; System.out.println(i);
+OK
+3
+
+=== b137 int i = 0; while (i < 3) i++; System.out.println(i);
+OK
+3
+
+=== b138 int i = 0; while i < 3 { i++; }
+ERR 4:expected 4:expected
+=== b139 int i = 0; do { i++; } while (i < 3) System.out.println(i);
+ERR 4:expected
+=== b140 int i = 0; do i++; while (i < 3); System.out.println(i);
+OK
+3
+
+=== b141 switch (3) { case 1: case 3: System.out.println("x"); case 4: System.out.println("y"); bre
+OK
+x
+y
+
+=== b142 switch (3) { case 1: case 1: }
+ERR 4:duplicate.case.label
+=== b143 int k = 1; switch (3) { case k: }
+ERR 4:const.expr.req
+=== b144 switch (3.5) { case 1: }
+ERR 4:selector.type.not.allowed
+=== b145 switch ("a") { case 'a': }
+ERR 4:prob.found.req
+=== b146 switch ('b') { case 'a': System.out.println(1); break; case 98: System.out.println(2); }
+OK
+2
+
+=== b147 int x; switch (3) { case 1: x = 1; break; default: x = 2; } System.out.println(x);
+OK
+2
+
+=== b148 int x; switch (3) { case 1: x = 1; break; case 3: x = 2; } System.out.println(x);
+ERR 4:var.might.not.have.been.initialized
+=== b149 switch (3) { default: return; } 
+OK
+
+=== b150 switch (3) { default: return; } int a = 1;
+ERR 4:unreachable.stmt
+=== b151 switch (3) { case 1: return; } int a = 1;
+OK
+
+=== b152 switch (3) { case 1: int q = 5; break; case 3: q = 6; System.out.println(q); }
+OK
+6
+
+=== b153 String s = null; switch (s) { case "a": }
+EX NullPointerException 4
+
+=== b154 int x = 5; int y = x > 3 ? 1 : 2.0;
+ERR 4:prob.found.req
+=== b155 double y = 5 > 3 ? 1 : 2.0; System.out.println(y);
+OK
+1.0
+
+=== b156 System.out.println(true ? 1 : 2.0);
+OK
+1.0
+
+=== b157 System.out.println(true ? 'a' : 0);
+OK
+a
+
+=== b158 int i = 0; System.out.println(true ? 'a' : i);
+OK
+97
+
+=== b159 System.out.println(true ? null : 0);
+OK
+null
+
+=== b160 Integer n = null; int k = true ? n : 0;
+EX NullPointerException 4
+
+=== b161 String s = true ? "a" : null; System.out.println(s);
+OK
+a
+
+=== b162 int a = 1, b = 2; a = b = 3; System.out.println(a + b);
+OK
+6
+
+=== b163 int a = 1; a =+ 2; System.out.println(a);
+OK
+2
+
+=== b164 int a = 1; a += a++ + ++a; System.out.println(a);
+OK
+5
+
+=== b165 int a = b;
+ERR 4:cant.resolve.location
+=== b166 int a = a + 1;
+ERR 4:var.might.not.have.been.initialized
+=== b167 int 2a = 5;
+ERR 4:not.stmt 4:expected
+=== b168 int class = 5;
+ERR 4:not.stmt 4:expected 4:expected
+=== b169 int été = 5; System.out.println(été);
+OK
+5
+
+=== b170 String s = "a" + 'b' + 1 + 2L + 1.5f + null + true; System.out.println(s);
+OK
+ab121.5nulltrue
+
+=== b171 System.out.println('a' + 'b' + "c");
+OK
+195c
+
+=== b172 System.out.println((char) ('a' + 1) + "" + (int) 'a');
+OK
+b97
+
+=== b173 char c = 'a' + 1; System.out.println(c);
+OK
+b
+
+=== b174 char c = 'a'; c = c + 1;
+ERR 4:prob.found.req
+=== b175 char c = 'a'; c *= 1; System.out.println(++c);
+OK
+b
+
+=== b176 char c = '';
+ERR 4:empty.char.lit
+=== b177 char c = '\n'; System.out.println((int) c);
+OK
+10
+
+=== b178 String s = "\q";
+ERR 4:illegal.esc.char
+=== b179 var x = 5; x = 6; System.out.println(x);
+OK
+6
+
+=== b180 var x;
+ERR 4:cant.infer.local.var.type
+=== b181 var x = null;
+ERR 4:cant.infer.local.var.type
+=== b182 var x = {1};
+ERR 4:cant.infer.local.var.type
+=== b183 Object o = new Object(); System.out.println(o.equals(o) + " " + o.equals(null));
+OK
+true false
+
+=== b184 Main m = new Main(); System.out.println(m.equals(m));
+OK
+true
+
+=== b185 Main m = new Main(5);
+ERR 4:cant.apply.symbol
+=== b186 Main m = new main();
+ERR 4:cant.resolve.location
+=== b187 Main m = Main();
+ERR 4:cant.resolve.location.args
+=== b188 Main m; m.main(null);
+ERR 4:var.might.not.have.been.initialized
+=== b189 this.toString();
+ERR 4:non-static.cant.be.ref
+=== b190 System.out.println(this);
+ERR 4:non-static.cant.be.ref
+=== b191 String s = new String("a"); System.out.println((s == "a") + " " + s.equals("a"));
+OK
+false true
+
+=== b192 int i = "5";
+ERR 4:prob.found.req
+=== b193 int i = (int) "5";
+ERR 4:prob.found.req
+=== b194 int i = (int) 5.7 / 2; System.out.println(i);
+OK
+2
+
+=== b195 int i = (int) (5.7 / 2); System.out.println(i);
+OK
+2
+
+=== b196 double d = (double) (7 / 2); System.out.println(d);
+OK
+3.0
+
+=== b197 String s = (String) 5;
+ERR 4:prob.found.req
+=== b198 boolean b = (boolean) 1;
+ERR 4:prob.found.req
+=== b199 long l = 1L << 65; int i = 1 << 33; System.out.println(l + " " + i + (-17 >> 2) + (-17 >>>
+OK
+2 2-515-4-1
+
+=== b200 System.out.println(5 & 3 | 4 ^ 1);
+OK
+5
+
+=== b201 System.out.println(~5 + " " + (true ^ true) + (true & false | true));
+OK
+-6 falsetrue
+
+=== b202 int i = 5 & 3 == 1;
+ERR 4:operator.cant.be.applied.1
+=== b203 System.out.println(0.1f + 0.2f); System.out.println(0.1f + 0.2); System.out.println(1.0 * 
+OK
+0.3
+0.30000000149011613
+0.42857142857142855
+
+=== b204 System.out.println(100 * 1.1); System.out.println(3 * 0.1); System.out.println(1e21 + 1); 
+OK
+110.00000000000001
+0.30000000000000004
+1.0E21
+1.23456789012E11
+
+=== b205 System.out.println((float) 1e10 + " " + 16777216f + " " + 0.00001f + " " + 3.0e-45f + " " 
+OK
+1.0E10 1.6777216E7 1.0E-5 2.8E-45 0.33333334 9999999.0 1.1754944E-38
+
+=== b206 System.out.println(Double.MAX_VALUE + " " + Double.MIN_VALUE + " " + Double.NaN + " " + (0
+OK
+1.7976931348623157E308 4.9E-324 NaN true -0.0
+
+=== b207 System.out.println((int) 'é' + " " + (int) 3e10 + " " + (long) 3e10 + " " + (byte) 300.7 +
+OK
+233 2147483647 30000000000 44 a 32767
+
+=== b208 System.out.println(Long.MIN_VALUE + " " + (Long.MIN_VALUE - 1) + " " + Long.MAX_VALUE / -1
+OK
+-9223372036854775808 9223372036854775807 -9223372036854775807 -3 -1
+
+=== b209 System.out.println(Integer.MIN_VALUE / -1 + " " + Math.abs(Integer.MIN_VALUE) + " " + 4634
+OK
+-2147483648 -2147483648 -2147479015 -67153019
+
+=== b210 System.out.println(Integer.compare(1, 2) + " " + Double.compare(0.0, -0.0) + " " + Charact
+OK
+-1 1 truetrueÉß
+
+=== b211 try { int x = 1 / 0; } catch (Exception e) { System.out.println("x"); }
+OK
+x
+
+=== b212 int[] t = {3, 1}; for (int x : t) System.out.println(x);
+OK
+3
+1
+
+=== b213 for (String x : new int[]{1}) { }
+ERR 4:prob.found.req
+=== b214 for (double x : new int[]{1}) { System.out.println(x); }
+OK
+1.0
+
+=== b215 for (int x : 5) { }
+ERR 4:foreach.not.applicable.to.type
+=== b216 int x = 1; for (int x : new int[]{1}) { }
+ERR 4:already.defined
+=== b217 int x = 0; x = x++ * 2 + x; System.out.println(x);
+OK
+1
+
+=== b218 int i = 3; int[] t = {0, 0, 0, 0}; t[i] = i = 1; System.out.println(t[3] + " " + t[1]);
+OK
+1 0
+
+=== b219 int[] a = {1, 2}, b = a; b[0] = 9; System.out.println(a[0] + " " + (a == b) + a.equals(b))
+OK
+9 truetrue
+
+=== b220 int[][] m = {{1, 2}, {3}}; System.out.println(m[1][0] + m[0].length);
+OK
+5
+
+=== b221 int[][] m = new int[2][]; System.out.println(m[0] == null); m[0][0] = 1;
+EX NullPointerException 4
+true
+
+=== b222 int[][] m = new int[][2];
+ERR 4:expected
+=== b223 String[] s = new String[2]; System.out.println(s[0] + s.length);
+OK
+null2
+
+=== b224 Integer i = 5; if (i == 5.0) System.out.println("x");
+OK
+x
+
+=== b225 System.out.println("x" == null); 
+OK
+false
+
+=== b226 System.out.println(null == null);
+OK
+true
+
+=== b227 System.out.println(5 == null);
+ERR 4:operator.cant.be.applied.1
+=== b228 System.out.println("a" instanceof String);
+OK
+true
+
+=== b229 Object o = "a"; System.out.println(o instanceof String); 
+OK
+true
+
+=== b230 System.out.println("a" instanceof Integer);
+ERR 4:prob.found.req
+=== b231 int x = 10; x /= 3; x *= 2.5; x -= 0.9; x %= 4; System.out.println(x);
+OK
+2
+
+=== b232 int x = 10; x =- 3; System.out.println(x);
+OK
+-3
+
+=== b233 int x = 5; System.out.println(x > 3 & x < 10 && !(x == 7) || false);
+OK
+true
+
+=== b234 int x = 5; x = x > 3;
+ERR 4:prob.found.req
+=== b235 String a = "x"; a = a + 1; a += 2.0; a += 'c'; System.out.println(a);
+OK
+x12.0c
+
+=== b236 String a = null; a += "b"; System.out.println(a);
+OK
+nullb
+
+=== b237 String s; s += "b";
+ERR 4:var.might.not.have.been.initialized
+=== b238 int x = 1; x.toString();
+ERR 4:cant.deref
+=== b239 int x = 1; x.y = 5;
+ERR 4:cant.deref
+=== b240 String s = "a"; s.x = 5;
+ERR 4:cant.resolve.location
+=== b241 Scanner sc = new Scanner(System.in);
+ERR 4:cant.resolve.location 4:cant.resolve.location
+=== b242 ArrayList<Integer> l = new ArrayList<>();
+ERR 4:cant.resolve.location 4:cant.resolve.location
+=== b243 List<String> l;
+ERR 4:cant.resolve.location
+=== b244 HashMap<String, Integer> m;
+ERR 4:cant.resolve.location
+=== b245 Thread t;
+OK
+
+=== b246 System.out.println(1);}
+ERR 6:expected4
+=== b247 { System.out.println(1);
+ERR 6:premature.eof
+=== b248 System.out.println(1;
+ERR 4:expected2
+=== b249 System.out.println[1];
+ERR 4:not.stmt
+=== b250 int x = 5 +; 
+ERR 4:illegal.start.of.expr
+=== b251 int x = * 5;
+ERR 4:illegal.start.of.expr
+=== b252 int x = 5 5;
+ERR 4:expected
+=== b253 int, x;
+ERR 4:not.stmt 4:expected 4:not.stmt
+=== b254 int x, y = 2, z; z = y; System.out.println(z);
+OK
+2
+
+=== b255 int x = 5, int y = 6;
+ERR 4:expected
+=== b256 if (true) { System.out.println(1) }
+ERR 4:expected
+=== b257 else { }
+ERR 4:else.without.if
+=== b258 public int x = 5;
+ERR 4:illegal.start.of.expr 6:expected4
+=== b259 static int x = 5;
+ERR 4:illegal.start.of.expr 6:expected4
+=== b260 int x = 1;; ; System.out.println(x);
+OK
+1
+
+=== b261 int x = +5 - -3 - +-+2; System.out.println(x);
+OK
+10
+
+=== b262 int x = 5--3;
+ERR 4:expected
+=== b263 int x = 5- -3; System.out.println(x);
+OK
+8
+
+=== b264 int x = 5; System.out.println(- -x); System.out.println(-(-x)); System.out.println(--x);
+OK
+5
+5
+4
+
+=== b265 int x = 5; (x)++; (x) = 7; System.out.println((x));
+OK
+7
+
+=== b266 int x = 5; (x++);
+ERR 4:not.stmt
+=== b267 int x = 5; 5 = x;
+ERR 4:unexpected.type
+=== b268 int x = 5; x++ = 3;
+ERR 4:unexpected.type
+=== b269 int x = 5; x++++;
+ERR 4:unexpected.type
+=== b270 int x = 5; ++x++;
+ERR 4:unexpected.type
+=== b271 System.out.println("a" + 1 == "a1");
+OK
+true
+
+=== b272 System.out.println(010 == 8);
+OK
+true
+
+=== b273 long x = 0xFFFFFFFFL; int y = 0xFFFFFFFF; System.out.println(x + " " + y);
+OK
+4294967295 -1
+
+=== b274 int x = 1_000_000; System.out.println(x);
+OK
+1000000
+
+=== b275 double d = .5 + 5. + 1e3 + 1E-2 + 5d + 1f; System.out.println(d);
+OK
+1011.51
+
+=== b276 double d = 1,5;
+ERR 4:expected
+=== b277 System.out.println(1. + 2);
+OK
+3.0
+
+=== b278 System.out.println(07 + 1);
+OK
+8
+
+=== b279 System.out.println(1.e2);
+OK
+100.0
+
+=== b280 int i = 5; i = i / 2 * 2 == i ? 1 : 0; System.out.println(i);
+OK
+0
+
+=== b281 System.out.println(String.valueOf('c') + String.valueOf(5L));
+OK
+c5
+
+=== b282 System.out.println("a".equals('a') + " " + "a".equals("a"));
+OK
+false true
+
+=== b283 System.out.println("abc".indexOf('c', 0) + "abcabc".lastIndexOf("bc") + "abc".indexOf(""))
+OK
+6
+
+=== b284 System.out.println("a-b".replace("-", "") + "AbC".toLowerCase() + "x".concat("y"));
+OK
+ababcxy
+
+=== b285 System.out.println("abc".charAt("0"));
+ERR 4:prob.found.req
+=== b286 System.out.println("abc".charAt(1.0));
+ERR 4:prob.found.req
+=== b287 System.out.println("abc".substring());
+ERR 4:cant.apply.symbols
+=== b288 char c = "abc".charAt(0); String s = c;
+ERR 4:prob.found.req
+=== b289 String s = "" + "abc".charAt(0); System.out.println(s);
+OK
+a
+
+=== b290 int n = "abc".charAt(0) - 'a'; System.out.println(n);
+OK
+0
+
+=== b291 for (char c = 'a'; c <= 'e'; c++) System.out.print(c); System.out.println();
+OK
+abcde
+
+=== b292 for (double x = 0; x < 1; x += 0.1) System.out.print(x + " "); System.out.println();
+OK
+0.0 0.1 0.2 0.30000000000000004 0.4 0.5 0.6 0.7 0.7999999999999999 0.8999999999999999 0.9999999999999999 
+
+=== b293 int s = 0; for (int i = 10; i >= 0; i -= 3) { if (i % 2 == 0) continue; s += i; } System.o
+OK
+8
+
+=== b294 label: for (;;) { break label; }
+OK
+
+=== b295 int s = 0; int i = 0; while (i < 1000000) { s += i; i++; } 
+OK
+
+=== b296 int i = 0; while (i < 10) { }
+LOOP
+=== b297 int i = 1; while (i > 0) { i++; } System.out.println(i);
+LOOP
+=== b298 String s = "a"; while (true) { s = s + s; }
+LOOP
+=== m1 int f() { }|f();
+ERR 4:non-static.cant.be.ref
+=== m2 int f() { return 1; }|System.out.println(f());
+ERR 4:non-static.cant.be.ref
+=== m3 static int f() { return 1; }|System.out.println(f());
+OK
+1
+
+=== m4 static int f() { return 1.5; }|
+ERR 2:prob.found.req
+=== m5 static int f(int a) { if (a > 0) return 1; }|
+ERR 2:missing.ret.stmt
+=== m6 static int f(int a) { if (a > 0) return 1; else return 2; }|System.out.println(f(1));
+OK
+1
+
+=== m7 static int f(int a) { while (true) { if (a > 5) return a; a++; } }|System.out.println(f(1));
+OK
+6
+
+=== m8 static int f(int a) { while (a < 5) { return a; } }|
+ERR 2:missing.ret.stmt
+=== m9 static int f(int a) { for (;;) { } }|
+OK
+
+=== m10 static int f(int a) { do { return 1; } while (true); }|System.out.println(f(1));
+OK
+1
+
+=== m11 static int f(int a) { switch (a) { case 1: return 1; default: return 2; } }|System.out.println(f(1))
+OK
+1
+
+=== m12 static int f(int a) { switch (a) { case 1: return 1; default: break; } }|
+ERR 2:missing.ret.stmt
+=== m13 static void f() { return 1; }|
+ERR 2:prob.found.req
+=== m14 static void f() { }|int x = f();
+ERR 4:prob.found.req
+=== m15 static void f() { }|System.out.println(f());
+ERR 4:void.not.allowed.here
+=== m16 static void f() { }|System.out.println("a" + f());
+ERR 4:void.not.allowed.here
+=== m17 static f() { }|
+ERR 2:invalid.meth.decl.ret.type.req
+=== m18 static int f(a) { return a; }|
+ERR 2:expected
+=== m19 static int f(int a, a) { return a; }|
+ERR 2:expected
+=== m20 static int f(int a; int b) { return a; }|
+ERR 2:expected3 2:expected
+=== m21 static int f(int a, int a) { return a; }|
+ERR 2:already.defined
+=== m22 static int f(int a) { int a = 5; return a; }|
+ERR 2:already.defined
+=== m23 static int f(int a) { return a; } static int f(int b) { return b; }|
+ERR 2:already.defined
+=== m24 static int f(int a) { return a; } static double f(int b) { return b; }|
+ERR 2:already.defined
+=== m25 static int f(int a) { return a; } static int f(double b) { return 2; }|System.out.println(f(1) + f(1
+OK
+102
+
+=== m26 static int f(int a) { return a; }|f(); 
+ERR 4:cant.apply.symbol
+=== m27 static int f(int a) { return a; }|f(1, 2); 
+ERR 4:cant.apply.symbol
+=== m28 static int f(int a) { return a; }|f(1.5); 
+ERR 4:prob.found.req
+=== m29 static int f(int a) { return a; }|f("a"); 
+ERR 4:prob.found.req
+=== m30 static int f(int a) { return a; }|f('a'); byte b = 1; System.out.println(f(b));
+OK
+1
+
+=== m31 static double f(double a) { return a; }|System.out.println(f(1) + f(1L) + f(1.5f));
+OK
+3.5
+
+=== m32 static void f(byte a) { }|f(5);
+ERR 4:prob.found.req
+=== m33 static void f(Integer a) { System.out.println(a); }|f(5);
+OK
+5
+
+=== m34 static void f(Double a) { System.out.println(a); }|f(5);
+ERR 4:prob.found.req
+=== m35 static void f(Object a) { System.out.println(a); }|f(5); f("x"); f(2.5); f(null);
+OK
+5
+x
+2.5
+null
+
+=== m36 static void f(int a, double b) { System.out.println(1); } static void f(double a, int b) { System.ou
+ERR 4:ref.ambiguous
+=== m37 static void f(int a, double b) { System.out.println(1); } static void f(double a, int b) { System.ou
+OK
+1
+
+=== m38 static int x = 5; int y = 6;|System.out.println(x); System.out.println(y);
+ERR 4:non-static.cant.be.ref
+=== m39 static int x = 5;|int x = 6; System.out.println(x + Main.x);
+OK
+11
+
+=== m40 static int x = 5; static int x = 6;|
+ERR 2:already.defined
+=== m41 static int x; static String s; static boolean b; static double d; static char c;|System.out.println(
+OK
+0nullfalse0.00
+
+=== m42 static final int N = 5;|N = 6;
+ERR 4:cant.assign.val.to.var
+=== m43 static final int N = 5;|N++;
+ERR 4:cant.assign.val.to.var
+=== m44 static final double T = 1.17;|System.out.println(T * 2);
+OK
+2.34
+
+=== m45 final int n;|
+ERR 2:var.not.initialized.in.default.constructor
+=== m46 final int n; Main() { n = 5; }|System.out.println(new Main().n);
+OK
+5
+
+=== m47 final int n; Main() { }|
+ERR 2:var.might.not.have.been.initialized
+=== m48 final int n = 3; Main() { n = 5; }|
+ERR 2:cant.assign.val.to.var
+=== m49 final int n; Main(boolean b) { if (b) n = 5; else n = 6; }|System.out.println(new Main(true).n);
+OK
+5
+
+=== m50 int n = 5; Main() { n++; }|System.out.println(new Main().n);
+OK
+6
+
+=== m51 int n = m; int m = 5;|
+ERR 2:illegal.forward.ref
+=== m52 int m = 5; int n = m + 1;|System.out.println(new Main().n);
+OK
+6
+
+=== m53 int a = 5; int f() { return a; } int g() { return this.a + f() + this.f(); }|System.out.println(new 
+OK
+15
+
+=== m54 int a = 5; static int f() { return a; }|
+ERR 2:non-static.cant.be.ref
+=== m55 int a = 5; static int f() { return this.a; }|
+ERR 2:non-static.cant.be.ref
+=== m56 static int f(int n) { return n == 0 ? 1 : n * f(n - 1); }|System.out.println(f(10));
+OK
+3628800
+
+=== m57 static int f(int n) { return f(n + 1); }|f(1);
+EX StackOverflowError 2
+
+=== m58 static void f(int[] t) { t[0] = 9; t = new int[1]; }|int[] t = {1}; f(t); System.out.println(t[0]);
+OK
+9
+
+=== m59 static void f(int x) { x = 9; }|int x = 1; f(x); System.out.println(x);
+OK
+1
+
+=== m60 static void f(String s) { s += "x"; }|String s = "a"; f(s); System.out.println(s);
+OK
+a
+
+=== m61 static int[] f() { return new int[]{4, 5}; }|System.out.println(f()[1]);
+OK
+5
+
+=== m62 static int f() { return 5; }|f() = 6;
+ERR 4:unexpected.type
+=== m63 static int f() { return 5; }|f;
+ERR 4:not.stmt
+=== m64 static int f() { return 5; }|f()++;
+ERR 4:unexpected.type
+=== m65 static boolean f() { System.out.print("f"); return true; } static boolean g() { System.out.print("g"
+ERR 2:illegal.start.of.type 2:expected 2:expected 4:expected
+=== m66 void f() { System.out.println("x"); } |new Main().f(); Main m = new Main(); m.f();
+OK
+x
+x
+
+=== m67 private int a = 3; public int getA() { return a; }|Main m = new Main(); m.a = 7; System.out.println(
+OK
+7
+
+=== m68 int a; void setA(int a) { a = a; } |Main m = new Main(); m.setA(5); System.out.println(m.a);
+OK
+0
+
+=== m69 int a; void setA(int a) { this.a = a; } |Main m = new Main(); m.setA(5); System.out.println(m.a);
+OK
+5
+
+=== m70 public void Main() { System.out.println("no ctor"); }|new Main();
+OK
+
+=== m71 public void Main(int a) { }|new Main(5);
+ERR 4:cant.apply.symbol
+=== m72 public Main(int a) { }|new Main();
+ERR 4:cant.apply.symbol
+=== m73 public Main(int a) { return 5; }|
+ERR 2:prob.found.req
+=== m74 public Main(int a) { if (a > 0) return; System.out.println("x"); }|new Main(5); new Main(0);
+OK
+x
+
+=== m75 public Main(int a) { this(); }|
+ERR 2:cant.apply.symbol
+=== m76 public Main() { this(1); } public Main(int a) { System.out.println(a); }|new Main();
+OK
+1
+
+=== m77 public Main() { int x = 1; this(x); } public Main(int a) { }|
+ERR 2:call.must.be.first.stmt.in.ctor
+=== m78 int f(int x) { return x } |
+ERR 2:expected
+=== m79 int f(int x) { return x; |
+ERR 3:illegal.start.of.expr
+=== m80 int f(int x) return x; }|
+ERR 2:expected 3:preview.feature.disabled.plural 6:expected4
+=== m81 int f(int x); |
+ERR 2:missing.meth.body.or.decl.abstract
+=== m82 int f(int x) { return x; }; int y;|System.out.println(new Main().f(2));
+OK
+2
+
+=== m83 int f int x) { return x; }|
+ERR 2:expected 2:expected
+=== m84 int f( { return 1; }|
+ERR 2:illegal.start.of.type
+=== m85 Int f() { return 1; }|
+ERR 2:cant.resolve.location
+=== m86 string s;|
+ERR 2:cant.resolve.location
+=== m87 String s = "a"|
+ERR 2:expected
+=== m88 int x = 5 int y = 6;|
+ERR 2:expected
+=== m89 double x = 5, y = x * 2;|System.out.println(new Main().y);
+OK
+10.0
+
+=== m90 int x = "a";|
+ERR 2:prob.found.req
+=== m91 int[] t = new int[3]; int n = t.length;|System.out.println(new Main().n);
+OK
+3
+
+=== m92 public public int x;|
+ERR 2:repeated.modifier
+=== m93 public private int x;|
+ERR 2:illegal.combination.of.modifiers
+=== m94 private static final String[] J = {"lu", "ma"};|System.out.println(J[1] + J.length);
+OK
+ma2
+
+=== m95 static int c = 0; int id; Main() { c++; id = c; }|new Main(); new Main(); System.out.println(new Mai
+OK
+6
+
+=== m96 static int c = f(); static int f() { System.out.println("init"); return 3; }|System.out.println("sta
+OK
+init
+start 3
+
+=== m97 static int f(int x) { int y = x; { y = y + 1; } return y; }|System.out.println(f(3));
+OK
+4
+
+=== m98 static int f(int x) { if (x > 0) { return 1; } else if (x < 0) { return -1; } return 0; }|System.out
+OK
+-10
+
+=== m99 static int f(int x) { return x; System.out.println(); }|
+ERR 2:unreachable.stmt
+=== m100 static int f(int x) { if (x > 0) { return 1; System.out.println(); } return 2; }|
+ERR 2:unreachable.stmt
+=== m101 static int f(int x) { int r; if (x > 0) { r = 1; } return r; }|
+ERR 2:var.might.not.have.been.initialized
+=== m102 static int f(int x) { int r; if (x > 0) { r = 1; } else { return 5; } return r; }|System.out.println
+OK
+6
+
+=== m103 static boolean f(int x) { return x > 5; }|if (f(6) == true) System.out.println("x");
+OK
+x
+
+=== m104 static boolean f(int x) { return x = 5; }|
+ERR 2:prob.found.req
+=== m105 static String f(double p) { if (p > 5) return "a"; else return 'b'; }|
+ERR 2:prob.found.req
+=== m106 static String f() { return null; }|System.out.println(f());
+OK
+null
+
+=== m107 static String f() { return null; }|System.out.println(f().length());
+EX NullPointerException 4
+
+=== m108 static char f() { return 65; }|System.out.println(f());
+OK
+A
+
+=== m109 static byte f() { return 200; }|
+ERR 2:prob.found.req
+=== m110 static long f() { return 5; }|int i = f();
+ERR 4:prob.found.req
+=== m111 static double f() { return 5; }|System.out.println(f());
+OK
+5.0
+
+=== m112 static int f() { return 5L; }|
+ERR 2:prob.found.req
+=== m113 static int f() { return 'a'; }|System.out.println(f());
+OK
+97
+
+=== m114 static Integer f() { return 5; }|System.out.println(f() + 1);
+OK
+6
+
+=== m115 static double f(double... x) { return 1; }|
+OK
+
+=== f1 class A { private int x = 1; } class Main { public static void main(String[] a) { System.out.println(new A().x); } }
+ERR 1:report.access
+=== f2 class A { private int x = 1; int getX() { return x; } } class Main { public static void main(String[] a) { System.out.println(new 
+OK
+1
+
+=== f3 class A { private void f() { } } class Main { public static void main(String[] a) { new A().f(); } }
+ERR 1:report.access
+=== f4 class A { protected int x = 1; } class B extends A { int y = x + 1; } class Main { public static void main(String[] a) { System.ou
+OK
+2
+
+=== f5 class A { private int x = 1; } class B extends A { int y = x + 1; } class Main { public static void main(String[] a) { } }
+ERR 1:report.access
+=== f6 class A { A(int x) { } } class B extends A { } class Main { public static void main(String[] a) { } }
+ERR 1:cant.apply.symbol
+=== f7 class A { A(int x) { } } class B extends A { B() { } } class Main { public static void main(String[] a) { } }
+ERR 1:cant.apply.symbol
+=== f8 class A { A(int x) { System.out.println(x); } } class B extends A { B() { super(4); } } class Main { public static void main(Strin
+OK
+4
+
+=== f9 class A { A(int x) { } } class B extends A { B() { int y = 1; super(4); } } class Main { public static void main(String[] a) { new
+ERR 1:call.must.be.first.stmt.in.ctor
+=== f10 abstract class A { abstract int f(); } class B extends A { } class Main { public static void main(String[] a) { } }
+ERR 1:does.not.override.abstract
+=== f11 abstract class A { abstract int f(); } class B extends A { int f() { return 3; } } class Main { public static void main(String[] a
+OK
+3
+
+=== f12 abstract class A { abstract int f(); } class Main { public static void main(String[] a) { new A(); } }
+ERR 1:abstract.cant.be.instantiated
+=== f13 class A { abstract int f(); } class Main { public static void main(String[] a) { } }
+ERR 1:does.not.override.abstract
+=== f14 abstract class A { abstract int f() { return 1; } } class Main { public static void main(String[] a) { } }
+ERR 1:abstract.meth.cant.have.body
+=== f15 interface I { int f(); } class B implements I { int f() { return 3; } } class Main { public static void main(String[] a) { } }
+ERR 1:override.weaker.access
+=== f16 interface I { int f(); } class B implements I { public int f() { return 3; } } class Main { public static void main(String[] a) { 
+ERR 1:prob.found.req
+=== f17 interface I { int f(); } class B implements I { public int f() { return 3; } } class Main { public static void main(String[] a) { 
+OK
+3
+
+=== f18 interface I { int f(); } class B implements I { public double f() { return 3; } } class Main { public static void main(String[] a)
+ERR 1:does.not.override.abstract 1:override.incompatible.ret
+=== f19 interface I { int f(); } class B implements I { } class Main { public static void main(String[] a) { } }
+ERR 1:does.not.override.abstract
+=== f20 interface I { int f(); } class B extends I { } class Main { public static void main(String[] a) { } }
+ERR 1:no.intf.expected.here
+=== f21 class A { } class B implements A { } class Main { public static void main(String[] a) { } }
+ERR 1:intf.expected.here
+=== f22 class A { int f() { return 1; } } class B extends A { double f() { return 1; } } class Main { public static void main(String[] a) 
+ERR 1:override.incompatible.ret
+=== f23 class A { public int f() { return 1; } } class B extends A { int f() { return 1; } } class Main { public static void main(String[]
+ERR 1:override.weaker.access
+=== f24 class A { @Override public String toSTring() { return ""; } } class Main { public static void main(String[] a) { } }
+ERR 1:method.does.not.override.superclass
+=== f25 class A { @Override public String toString() { return "A!"; } } class Main { public static void main(String[] a) { System.out.prin
+OK
+A!A!
+A!
+
+=== f26 class A { String toString() { return "A!"; } } class Main { public static void main(String[] a) { } }
+ERR 1:override.weaker.access
+=== f27 class A { public int toString() { return 1; } } class Main { public static void main(String[] a) { } }
+ERR 1:override.incompatible.ret
+=== f28 class A { } class A { } class Main { public static void main(String[] a) { } }
+ERR 1:duplicate.class
+=== f29 class A extends B { } class B extends A { } class Main { public static void main(String[] a) { } }
+ERR 1:cyclic.inheritance
+=== f30 class A extends Zzz { } class Main { public static void main(String[] a) { } }
+ERR 1:cant.resolve
+=== f31 class A { B b; } class Main { public static void main(String[] a) { } }
+ERR 1:cant.resolve.location
+=== f32 class A { int x = 5; } class B extends A { int x = 6; int s() { return super.x + x; } } class Main { public static void main(Strin
+OK
+5 116
+
+=== f33 class A { static String s() { return "A"; } } class B extends A { static String s() { return "B"; } } class Main { public static v
+OK
+AB
+
+=== f34 class A { void f() { System.out.println("A"); } } class B extends A { void f() { super.f(); System.out.println("B"); } } class Mai
+OK
+A
+B
+A
+B
+
+=== f35 class A { private void f() { System.out.println("A"); } void g() { f(); } } class B extends A { void f() { System.out.println("B")
+OK
+A
+
+=== f36 class A { } class B extends A { void g() { } } class Main { public static void main(String[] a) { A x = new B(); x.g(); } }
+ERR 1:cant.resolve.location.args
+=== f37 class A { } class B extends A { } class Main { public static void main(String[] a) { A x = new A(); B b = (B) x; } }
+EX ClassCastException 1
+
+=== f38 class A { } class B { } class Main { public static void main(String[] a) { A x = new A(); B b = (B) x; } }
+ERR 1:prob.found.req
+=== f39 class A { } class B { } class Main { public static void main(String[] a) { System.out.println(new A() == new B()); } }
+ERR 1:incomparable.types
+=== f40 class A { A n; int v = 3; } class Main { public static void main(String[] a) { A x = new A(); x.n = new A(); x.n.v = 9; System.out
+EX NullPointerException 1
+12
+
+=== f41 class A { int x; A(int x) { x = x; } } class Main { public static void main(String[] a) { System.out.println(new A(5).x); } }
+OK
+0
+
+=== f42 class A { static int n; A() { n++; } } class Main { public static void main(String[] a) { new A(); A q = new A(); System.out.print
+OK
+4
+
+=== f43 class A { int n; } class Main { public static void main(String[] a) { System.out.println(A.n); } }
+ERR 1:non-static.cant.be.ref
+=== f44 class A { void f() { } } class Main { public static void main(String[] a) { A.f(); } }
+ERR 1:non-static.cant.be.ref
+=== f45 final class A { } class B extends A { } class Main { public static void main(String[] a) { } }
+ERR 1:cant.inherit.from.final
+=== f46 class A { final void f() { } } class B extends A { void f() { } } class Main { public static void main(String[] a) { } }
+ERR 1:override.meth
+=== f47 class A { int f(int x) { return x; } int f(String s) { return 2; } } class Main { public static void main(String[] a) { System.out
+ERR 1:cant.apply.symbols
+=== f48 import java.util.*; class Main { public static void main(String[] a) { ArrayList<Integer> l = new ArrayList<>(); l.add(5); l.add("
+ERR 1:prob.found.req
+=== f49 import java.util.*; class Main { public static void main(String[] a) { ArrayList<int> l; } }
+ERR 1:type.found.req
+=== f50 import java.util.*; class Main { public static void main(String[] a) { ArrayList<Integer> l = new ArrayList<Integer>(); l.add(5); 
+EX IndexOutOfBoundsException 1
+
+=== f51 import java.util.*; class Main { public static void main(String[] a) { ArrayList<Integer> l = new ArrayList<Integer>(); l.add(5); 
+OK
+[6]
+
+=== f52 import java.util.*; class Main { public static void main(String[] a) { ArrayList<Integer> l = new ArrayList<Integer>(); l.add(5); 
+EX ConcurrentModificationException 1
+
+=== f53 import java.util.*; class Main { public static void main(String[] a) { ArrayList<String> l = new ArrayList<Integer>(); } }
+ERR 1:prob.found.req
+=== f54 import java.util.*; class Main { public static void main(String[] a) { List<String> l = new List<>(); } }
+ERR 1:abstract.cant.be.instantiated
+=== f55 import java.util.*; class Main { public static void main(String[] a) { ArrayList<String> l = new ArrayList<>(); l.add("b"); String
+ERR 1:cant.resolve.location
+=== f56 import java.util.*; class Main { public static void main(String[] a) { ArrayList<String> l = new ArrayList<>(); System.out.println
+ERR 1:array.req.but.found
+=== f57 import java.util.*; class Main { public static void main(String[] a) { ArrayList<String> l = new ArrayList<>(); l.ad("x"); } }
+ERR 1:cant.resolve.location.args
+=== f58 import java.util.*; class Main { public static void main(String[] a) { ArrayList<Integer> l = new ArrayList<>(); l.add(3); l.add(1
+EX IndexOutOfBoundsException 1
+0
+
+=== f59 import java.util.Scaner; class Main { public static void main(String[] a) { } }
+ERR 1:cant.resolve.location
+=== f60 import java.util.Scanner; class Main { public static void main(String[] a) { } }
+OK
+
+=== f61 class Main { public static void main(String[] a) { } } }
+ERR 1:expected4
+=== f62 class Main { public static void main(String[] a) { }
+ERR 1:premature.eof
+=== f63 class Main { public static void main(String[] a) { } } int x;
+ERR 1:preview.feature.disabled.plural
+=== f64 class Main { public static void main(String a) { } }
+NOMAIN
+
+=== f65 clas Main { public static void main(String[] a) { } }
+ERR 1:expected4 1:preview.feature.disabled.plural 1:expected4
+=== f66 class Main() { public static void main(String[] a) { } }
+ERR 1:expected
+=== f67 class { public static void main(String[] a) { } }
+ERR 1:expected
+=== f68 Class Main { public static void main(String[] a) { } }
+ERR 1:expected4 1:preview.feature.disabled.plural 1:expected4
+=== f69 public class Main { public static void main(String[] a) { System.out.println("x"); } }
+OK
+x
+
+=== f70 private class Main { public static void main(String[] a) { } }
+ERR 1:mod.not.allowed.here
+=== f71 public class Autre { } class Main { public static void main(String[] a) { } }
+ERR 1:class.public.should.be.in.file
+=== f72 class Main { public static void main(String[] a) { System.out.println("x"); } /* open }
+ERR 1:unclosed.comment 2:premature.eof
+=== f73 class Main { public static void main(String[] a) { System.out.println("x”); } }
+ERR 1:unclosed.str.lit 1:premature.eof
+=== f74 class Main { public static void main(String[] a) { System.out.println(“x”); } }
+ERR 1:illegal.char 1:illegal.char 1:not.stmt
+=== f75 class Main { public void f() { public void g() { } public static void main(String[] a) { } }
+ERR 1:illegal.start.of.expr
+=== f76 class Main { public void f() { if (true) { } public static void main(String[] a) { } }
+ERR 1:illegal.start.of.expr
+=== f77 class Main { public void f() { } } public static void main(String[] a) { } }
+ERR 1:preview.feature.disabled.plural 1:expected4
+=== f78 enum J { LU, MA } class Main { public static void main(String[] a) { System.out.println(J.LU); } }
+OK
+LU
+
+=== q1
+OK
+[x] 1
+
+=== q2
+OK
+x
+
+=== q3
+OK
+1
+
+=== q4
+ERR 1:not.stmt
+=== gen g0
+OK
+1.0
+1.0
+-1000
+0-3.0
+071-4503599627370496
+171-4503599627370496
+-2.8530332E-5
+-2.8530332E-5
+-2.8530332E-5
+-2.8530332E-5
+-20
+0120g
+01
+=== gen g1
+OK
+01000-1
+9891
+02.5
+-32294a0-3
+12.5
+-32294a0-3
+1-1
+9891
+02.5
+-32294a0-3
+12.5
+-32294a0-3
+2-1
+9891
+02.5
+-32294a0-3
+12.5
+-32294a0-3
+0
+=== gen g2
+OK
+0109223372036854775807
+1
+9223372036854775807
+1
+2
+00-65534.0
+1-65534.0
+0101201200-65534.0
+1-65534.0
+0101201200-65534.0
+1-65534.0
+0101201201264
+
+=== gen g3
+ERR 64:expected2
+=== gen g4
+ERR 80:expected
+=== gen g5
+ERR 3:expected
+=== gen g6
+ERR 98:expected 138:expected
+=== gen g7
+OK
+14438.45599537091432114
+-0.90097654 -0.90097654 -1.9009765
+30113
+012-2 -2 -1
+0
+287.09903 287.09903 288.09903
+00-1
+-1
+1-1
+-1
+2-1
+-1
+10-1
+-1
+1-1
+-1
+2-1
+-1
+
+=== gen g8
+OK
+-1 -1 0
+00é
+鹝
+1é
+鹝
+2é
+鹝
+bonjour
+7.0
+10é
+鹝
+1é
+鹝
+2é
+鹝
+bonjour
+7.0
+20é
+鹝
+1é
+鹝
+2é
+鹝
+bonjour
+7.0
+00é
+鹝
+1é
+鹝
+2é
+鹝
+bonjour
+7.0
+10é
+鹝
+1é
+鹝
+2é
+鹝
+bonjour
+7.0
+20é
+鹝
+1é
+鹝
+2é
+鹝
+bonjour
+7.0
+00é
+鹝
+1é
+鹝
+2é
+鹝
+bonjour
+7.0
+10é
+鹝
+1é
+鹝
+2é
+鹝
+bonjour
+7.0
+20é
+鹝
+1é
+鹝
+2é
+鹝
+bonjour
+7.0
+013.0000
+0.003
+0
+bonjour
+
+113.0000
+0.003
+0
+bonjour
+
+013.0000
+0.003
+0
+bonjour
+
+113.0000
+0.003
+0
+bonjour
+
+00
+=== gen g9
+EX ArithmeticException 130
+0true
+true
+1true
+true
+2true
+true
+08.0
+-1
+18.0
+-1
+28.0
+-1
+08.0
+-1
+18.0
+-1
+28.0
+-1
+false
+0
+=== gen g10
+ERR 8:expected
+=== gen g11
+OK
+0128.0
+-383 -383 -382
+012-0.0
+
+=== gen g12
+OK
+010011012010-121
+0120.0
+
+=== gen g13
+ERR 104:expected
+=== gen g14
+ERR 61:expected 110:expected
+=== gen g15
+OK
+0
+00
+10 10 9
+0
+8 8 7
+0
+6 6 5
+3
+�
+5
+-29
+
+=== gen g16
+OK
+01.0
+00101012-7890.0
+-6144
+0012-0.026999999
+
+=== gen g17
+ERR 161:expected
+=== gen g18
+ERR 215:expected
+=== gen g19
+OK
+true
+0
+-52776558133248
+trueABONJOUR90
+-63
+T
+T
+T
+T
+0
+
+=== gen g20
+ERR 50:expected 252:expected2 275:expected 344:expected
+=== gen g21
+EX ArithmeticException 123
+01
+1 1 2
+3 3 4
+5 5 6
+01-3
+
+=== gen g22
+OK
+00121012false
+false
+false
+012a
+
+=== gen g23
+ERR 77:expected 166:expected 178:expected
+=== gen g24
+ERR 40:expected 143:expected
+=== gen g25
+ERR 55:expected
+=== gen g26
+OK
+00110
+10110
+-9223372036854775714
+-3
+0105553116266496
+6280
+-3BONJOUR
+-3BONJOUR
+012000-4.50
+10-4.50
+100-4.50
+10-4.50
+44.0
+
+=== gen g27
+ERR 245:expected
+=== gen g28
+ERR 141:expected
+=== gen g29
+OK
+-2.25
+012-2.25
+01225555
+25555
+25555
+25555
+25555
+25555
+25555
+25555
+25555
+25555
+25555
+25555
+25555
+25555
+25555
+25555
+0
+0
+0
+001210306
+
+=== gen g30
+OK
+224
+032
+132
+232
+bonjour
+bonjour
+ 
+ 
+-19071.5
+02
+￿
+0010
+=== gen g31
+ERR 14:expected
+=== gen g32
+OK
+045-1
+2
+145-1
+2
+245-1
+2
+1
+0120-0.1
+Z
+Z
+Z
+false
+0
+ﾋ
+0131
+-1
+0131
+-1
+0131
+-1
+0131
+-1
+
+=== gen g33
+ERR 35:expected 42:expected 89:expected
+=== gen g34
+ERR 218:expected 218:expected
+=== gen g35
+OK
+12
+0
+0001210012200120126758
+010001-1
+0.0
+-1
+0.0
+-1
+0.0
+1001-1
+0.0
+-1
+0.0
+-1
+0.0
+
+=== gen g36
+ERR 35:expected 57:expected
+=== gen g37
+OK
+-1123.456
+01
+=== gen g38
+ERR 195:expected
+=== gen g39
+ERR 334:expected
+=== changed 0
+ERR 4:expected
+=== changed 1
+ERR 35:already.defined
+=== changed 2
+ERR 37:operator.cant.be.applied.1
+=== changed 3
+ERR 49:expected2 59:expected2
+=== changed 4
+EX ArrayIndexOutOfBoundsException 73
+Cercle.init 0.0
+Base.init bleu
+Cercle.init 0.0
+1:cercle=12.566370614359172 12.566370614359172
+[2:carre rouge=9.0] 9.0
+3:cercle=0.7853981633974483 0.7853981633974483
+22.35176877775662
+22.5 truefalse
+10 3 610
+int
+long
+double
+char
+Object
+Integer
+int
+double
+10 2 grand2119-1180-515
+oui
+2
+g6.5
+3 -2 1.4142135623730951 32.54.01-2.02.01024.01.4142135623730951125
+Infinity NaN 09223372036854775807-2147483648A0.10.10000000149011612
+274877906944 2 truetruetrue9223372036854775807
+55 162
+0.4714286 1.6777216E7 Infinity 0.001
+deux
+
+=== changed 5
+OK
+11.5 14.0 Lea
+-1 0 3 5 9 5
+7
+ab3c
+[7, 99, 1, 9, 16] 5 true 4false
+132
+true -1
+Lea;Tom;
+true false true true
+1.0 10 112
+[[x]]
+2.75 [2.5, 3.0]
+ka4
+
+=== changed 6
+ERR 47:operator.cant.be.applied.1
+=== changed 7
+ERR 1:expected 1:expected2 1:expected 1:not.stmt
+=== changed 8
+ERR 68:expected
+=== changed 9
+ERR 4:unreachable.stmt 5:missing.ret.stmt
+=== changed 10
+ERR 23:not.stmt 23:expected 23:illegal.start.of.expr 23:illegal.start.of.expr 23:not.stmt 23:expected 23:expected
+=== changed 11
+ERR 36:illegal.start.of.expr 36:not.stmt
+=== changed 12
+ERR 43:illegal.start.of.expr 44:expected2 44:not.stmt 44:expected 44:not.stmt 44:expected 44:not.stmt 44:expected 44:not.stmt 44:expected 44:not.stmt 44:expected
+=== changed 13
+ERR 11:operator.cant.be.applied.1
+=== changed 14
+ERR 24:operator.cant.be.applied.1
+=== changed 15
+ERR 4:var.might.not.have.been.initialized
+=== changed 16
+ERR 35:illegal.start.of.expr 35:expected 35:not.stmt 35:expected
+=== changed 17
+OK
+12
+
+=== changed 18
+EX ArrayIndexOutOfBoundsException 73
+Cercle.init 0.0
+Base.init bleu
+Cercle.init 0.0
+1:cercle=12.566370614359172 12.566370614359172
+[2:carre rouge=9.0] 9.0
+3:cercle=0.7853981633974483 0.7853981633974483
+22.35176877775662
+22.5 truefalse
+10 3 610
+int
+long
+double
+char
+Object
+Integer
+int
+double
+10 2 grand2119-1180-515
+oui
+2
+g6.5
+3 -2 1.4142135623730951 32.54.01-2.02.01024.01.4142135623730951125
+Infinity NaN 09223372036854775807-2147483648A0.10.10000000149011612
+274877906944 2 truetruetrue9223372036854775807
+55 162
+0.4714286 1.6777216E7 Infinity 0.001
+deux
+
+=== changed 19
+ERR 2:cant.apply.symbol
+=== changed 20
+ERR 2:not.stmt
+=== changed 21
+ERR 44:operator.cant.be.applied.1
+=== changed 22
+ERR 74:expected 74:not.stmt 74:expected 74:expected 74:expected
+=== changed 23
+ERR 1:premature.eof
+=== changed 24
+ERR 34:expected 34:expected 37:expected 37:expected 38:expected 38:expected 40:expected4
+=== changed 25
+OK
+97
+
+=== changed 26
+ERR 4:expected2 4:not.stmt 4:expected
+=== changed 27
+OK
+13.5
+false true
+Rectangle 3.3000000000000003 x 4.95
+Nombre : 2
+3 1 3.5 3.5 972
+-3 -1 1 -1.5
+10.0 0 12000000000 -1294967296 4464 -56
+d 101 e 100
+3x12c1.0truenull
+0.30000000000000004
+1.0E7 1.0E-5 1.23456789123E8 0.001 20.0 0.33333334
+-2147483648
+0.0 0
+
+=== changed 28
+ERR 4:operator.cant.be.applied.1
+=== changed 29
+ERR 15:operator.cant.be.applied.1
+=== changed 30
+ERR 15:operator.cant.be.applied.1
+=== changed 31
+ERR 1:report.access 1:cant.resolve.location
+=== changed 32
+OK
+11.5 14.0 Lea
+-1 0 3 5 9 5
+7
+ab3c
+[7, 99, 1, 9, 16] 5 true 4false
+132
+true -1
+Lea;Tom;
+true false true true
+1.0 10 112
+[[x]]
+2 [2.5, 3.0]
+ka4
+
+=== changed 33
+ERR 59:operator.cant.be.applied.1
+=== changed 34
+OK
+11.5 14.0 Lea
+5 5 9 9 9 5
+7
+ab3c
+[7, 99, 1, 9, 16] 5 true 4false
+132
+true -1
+Lea;Tom;
+true false true true
+1.0 15 112
+[[x]]
+2.75 [2.5, 3.0]
+ka4
+
+=== changed 35
+ERR 22:expected
+=== changed 36
+OK
+0.0
+false false
+Rectangle 0.0 x 4.95
+Nombre : 2
+3 1 3.5 3.5 972
+-3 -1 1 -1.5
+10.0 0 12000000000 -1294967296 4464 -56
+d 101 e 100
+3x12c1.0truenull
+0.30000000000000004
+1.0E7 1.0E-5 1.23456789123E8 0.001 33.333333333333336 0.33333334
+-2147483648
+0.0 0
+
+=== changed 37
+OK
+
+=== changed 38
+ERR 30:expected
+=== changed 39
+ERR 4:expected
+=== changed 40
+ERR 4:variable.not.allowed
+=== changed 41
+ERR 65:expected2 65:not.stmt
+=== changed 42
+ERR 9:expected
+=== changed 43
+ERR 2:expected 2:not.stmt 2:expected
+=== changed 44
+ERR 6:expected4
+=== changed 45
+ERR 66:expected
+=== changed 46
+ERR 2:expected3 2:expected 5:illegal.start.of.expr 5:illegal.start.of.expr
+=== changed 47
+ERR 30:prob.found.req
+=== changed 48
+ERR 4:prob.found.req
+=== changed 49
+ERR 35:not.stmt 35:expected
+=== changed 50
+OK
+11.5 14.0 Lea
+-1 0 3 5 9 5
+7
+ab3c
+[0, 99, 1, 7, 16] 5 false 4false
+123
+true -1
+Lea;Tom;
+true false true true
+1.0 10 112
+[[x]]
+2.75 [2.5, 3.0]
+ka4
+
+=== changed 51
+ERR 76:cant.resolve.location
+=== changed 52
+ERR 39:expected 65:not.stmt 65:expected
+=== changed 53
+ERR 38:operator.cant.be.applied.1
+=== changed 54
+ERR 4:expected
+=== changed 55
+EX ArrayIndexOutOfBoundsException 30
+11.5 14.0 Lea
+
+=== changed 56
+ERR 2:prob.found.req
+=== changed 57
+ERR 3:expected 4:expected 4:illegal.start.of.type 4:expected 4:illegal.start.of.expr
+=== changed 58
+OK
+false true true true
+ruojnob BONJOUR jour onj3-1
+true true false true b0nj0urbienjour
+1 -1 true x|
+209 ctruetrue
+3.5true-42150.07
+3.14|   42|42   |00042|x|y|3|1,234,567|  -1.500|true|%|ff
+1.01 0.3 0.000
+eurt0.2ba110
+nullxtrue
+3
+un
+deux
+été ça 'x' "y" \ 	|19é
+38 a,bc-1
+
+=== changed 59
+ERR 39:expected 39:illegal.start.of.type 40:preview.feature.disabled.plural 75:expected4
+=== new list in brackets
+OK
+[3]
+
+=== float with many digits
+OK
+3.0999999046 2.67 1000000020040877300000
+
+=== a replaced text is a new one
+OK
+false true
+
+=== a method used like an attribute
+ERR 3:cant.resolve.location
