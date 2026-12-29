@@ -1,0 +1,42 @@
+\documentclass[a4paper,12pt]{article}
+% \exo, \critere and \regle: commands of a teacher's own class
+\ecole{École Exemple}
+\classe{}
+\typedoc{Barème}
+\titre{Test inventé : tableur}
+\totalattendu{60}
+\begin{document}
+\begin{reglesbareme}
+\regle{Les points sont ceux de cette feuille.}
+\regle{Un calcul presque juste donne la moitié des points.}
+\regle{L'orthographe ne compte pas.}
+\regle{Tout chemin qui mène au résultat est accepté.}
+\regle{Une erreur répétée est comptée une fois.}
+\end{reglesbareme}
+
+\begin{bareme}
+\exo{La bibliothèque}
+\critere{a}{Total des livres avec \texttt{SUM}}{4}
+\critere{b}{Nombre de romans}{2}
+\critere{}{Critère « roman » écrit entre guillemets}{3}
+\critere{c}{Condition sur la date}{2}
+\critere{}{Les mots « prêté » et « libre » au bon endroit}{2}
+\critere{}{Formule valable pour toutes les lignes}{2}
+\critere{d}{Moyenne des pages}{2.5}
+\critere{}{Résultat arrondi au dixième}{2.5}
+\critere{e}{Le tableau supporte un livre de plus}{6}
+\exo{Les retards}
+\critere{a}{Jours de retard calculés}{4}
+\critere{b}{Amende pour chaque lecteur}{3}
+\critere{}{Référence fixe vers \texttt{\$F\$1}}{4}
+\critere{c}{Somme des deux colonnes}{2.5}
+\critere{}{Total sous la liste}{2.5}
+\critere{d}{Plus long retard trouvé}{6}
+\exo{Le graphique}
+\critere{a}{Liste des genres, chacun une fois}{2}
+\critere{}{Nombre de livres par genre}{4}
+\critere{b}{Graphique adapté aux données}{2}
+\critere{}{Axes corrects}{2}
+\critere{}{Titre et légende}{2}
+\end{bareme}
+\end{document}

@@ -1,0 +1,360 @@
+/* Lesson phases, classroom tools */
+.phase-row,
+.phase-head {
+  display: grid;
+  grid-template-columns: 64px minmax(0, 1fr) minmax(0, 1.5fr) minmax(0, 1.5fr) 112px minmax(0, 0.8fr) 30px;
+  gap: 6px;
+  align-items: start;
+}
+.phase-row {
+  margin-bottom: 8px;
+  padding-bottom: 8px;
+  border-bottom: 1px dashed var(--border);
+}
+.phase-row textarea {
+  min-height: 58px;
+  height: 58px;
+  font-size: 13px;
+}
+.phase-head {
+  font-size: 11.5px;
+  color: var(--text-3);
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+.ph-time {
+  display: block;
+  font-size: 10.5px;
+  color: var(--text-3);
+  text-align: center;
+  margin-top: 3px;
+  font-variant-numeric: tabular-nums;
+}
+.phase-row .col {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.rows-head,
+.rows-row {
+  display: grid;
+  gap: 6px;
+  align-items: start;
+}
+.rows-head {
+  font-size: 11.5px;
+  color: var(--text-3);
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+.rows-row {
+  margin-bottom: 6px;
+}
+.rows-row textarea {
+  min-height: 38px;
+  height: 38px;
+}
+.rule-pick {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 4px 12px 10px;
+  max-height: 300px;
+  overflow: auto;
+  font-size: 13.5px;
+}
+.lesson-tabs .tab .badge {
+  margin-left: 2px;
+}
+.pipeline {
+  display: flex;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+.pipe-step {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 99px;
+  background: var(--surface-2);
+  color: var(--text-3);
+  border: 1px solid var(--border);
+}
+.pipe-step.done {
+  background: var(--ok-soft);
+  color: var(--ok-text);
+  border-color: transparent;
+}
+.pipe-step.now {
+  background: var(--accent-soft);
+  color: var(--accent-text);
+  border-color: color-mix(in srgb, var(--accent) 35%, transparent);
+}
+.pipe-step.late {
+  background: var(--danger-soft);
+  color: var(--danger-text);
+  border-color: transparent;
+}
+.flow-row {
+  display: grid;
+  grid-template-columns: 26px minmax(0, 1fr) auto;
+  gap: 10px;
+  align-items: center;
+  padding: 9px 16px;
+  border-bottom: 1px solid var(--border);
+}
+.flow-row:last-child {
+  border-bottom: 0;
+}
+.flow-row .ck {
+  width: 22px;
+  height: 22px;
+  border-radius: 7px;
+  border: 1.8px solid var(--border-strong);
+  display: grid;
+  place-items: center;
+  background: var(--surface);
+  color: transparent;
+  padding: 0;
+}
+.flow-row.done .ck {
+  background: var(--ok);
+  border-color: var(--ok);
+  color: #fff;
+}
+.flow-row.auto .ck {
+  background: var(--ok-soft);
+  border-color: var(--ok);
+  color: var(--ok-text);
+}
+.flow-row.done .lbl {
+  color: var(--text-3);
+}
+.flow-row input[type='date'] {
+  height: 30px;
+  width: 140px;
+  flex: none;
+  font-size: 12.5px;
+}
+.help h3 {
+  margin: 18px 0 6px;
+  font-size: 15px;
+}
+.help ol {
+  padding-left: 20px;
+  margin: 6px 0;
+}
+.help li {
+  margin: 4px 0;
+}
+.bareme-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 90px 32px;
+  gap: 6px;
+  margin-bottom: 6px;
+}
+.bareme-row.with-comp {
+  grid-template-columns: minmax(0, 1fr) 90px 90px 32px;
+}
+.check-item {
+  display: grid;
+  grid-template-columns: 22px minmax(0, 1fr) 32px;
+  gap: 6px;
+  align-items: center;
+  margin-bottom: 4px;
+}
+.stu-pick {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 4px;
+  max-height: 220px;
+  overflow: auto;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 8px;
+}
+.sum-pill {
+  font-size: 12px;
+  font-weight: 650;
+  padding: 3px 9px;
+  border-radius: 99px;
+}
+.sum-pill.ok {
+  background: var(--ok-soft);
+  color: var(--ok-text);
+}
+.sum-pill.warn {
+  background: var(--warn-soft);
+  color: var(--warn-text);
+}
+
+/* ---------- Tools ---------- */
+.tool-hero {
+  display: grid;
+  place-items: center;
+  min-height: 240px;
+  border-radius: var(--radius);
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  text-align: center;
+  padding: 24px;
+}
+.picked-name {
+  font-size: clamp(28px, 6vw, 64px);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+}
+.timer-face {
+  font-size: clamp(56px, 14vw, 150px);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+.timer-face.ending {
+  color: var(--danger-text);
+}
+.full-tool {
+  position: fixed;
+  inset: 0;
+  z-index: 300;
+  background: var(--bg);
+  display: grid;
+  place-items: center;
+  padding: calc(24px + var(--safe-t)) calc(24px + var(--safe-r)) calc(24px + var(--safe-b)) calc(24px + var(--safe-l));
+}
+.group-card {
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface);
+  padding: 12px;
+}
+.group-card h4 {
+  margin: 0 0 6px;
+  font-size: 13px;
+  color: var(--accent-text);
+}
+.seat-grid {
+  display: grid;
+  gap: 8px;
+}
+.seat {
+  min-height: 62px;
+  border: 1.5px dashed var(--border-strong);
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  font-size: 12.5px;
+  font-weight: 600;
+  padding: 6px;
+  background: var(--surface);
+  cursor: pointer;
+  overflow-wrap: anywhere;
+}
+.seat.filled {
+  border-style: solid;
+  border-color: var(--border);
+  background: var(--surface);
+}
+.seat.sel {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+.board {
+  text-align: center;
+  padding: 8px;
+  border-radius: 8px;
+  background: var(--surface-3);
+  font-size: 12px;
+  font-weight: 650;
+  color: var(--text-2);
+  margin-bottom: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+.color-swatches {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.color-swatches button {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 2px solid var(--surface);
+  box-shadow: 0 0 0 1px var(--border);
+}
+.color-swatches button.on {
+  box-shadow: 0 0 0 2px var(--text);
+}
+.class-card {
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  cursor: pointer;
+  transition:
+    box-shadow 0.12s,
+    border-color 0.12s;
+  position: relative;
+  overflow: hidden;
+  text-decoration: none;
+  color: inherit;
+}
+.class-card:hover {
+  box-shadow: var(--shadow);
+  border-color: var(--border-strong);
+}
+.class-card::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  right: 0;
+  height: 3px;
+  background: var(--c);
+}
+.class-card h3 {
+  margin: 0;
+  font-size: 17px;
+  letter-spacing: -0.02em;
+}
+.stat-row {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.stat-row div {
+  display: flex;
+  flex-direction: column;
+}
+.stat-row strong {
+  font-size: 16px;
+  letter-spacing: -0.01em;
+}
+.stat-row small {
+  font-size: 11.5px;
+  color: var(--text-3);
+}
+.notif-panel {
+  width: min(400px, 92vw);
+  max-height: calc(70vh / var(--zoom, 1));
+  overflow: auto;
+  padding: 0;
+}
+.notif-panel .list-row {
+  min-height: 48px;
+}
+/* copy to another class: class on the left, the day on the right */
+.copy-row label {
+  white-space: nowrap;
+}
+.copy-row select {
+  flex: 0 1 62%;
+  width: auto;
+  min-width: 0;
+}

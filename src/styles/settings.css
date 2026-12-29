@@ -1,0 +1,117 @@
+/* Settings rows, data safety */
+.save-state.unsafe .dot {
+  background: var(--ok);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--warn) 55%, transparent);
+}
+/* settings rows (Data safety, app & devices): icon · text · buttons; on phones the buttons go under the text, lined up with it */
+.set-list {
+  display: flex;
+  flex-direction: column;
+}
+.card-body.set-list {
+  padding-top: 2px;
+  padding-bottom: 2px;
+}
+.set-list > .safety-row {
+  padding: 12px 0;
+}
+.set-list > .safety-row + .safety-row {
+  border-top: 1px solid var(--border);
+}
+.safety-row {
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr) auto;
+  align-items: center;
+  column-gap: 12px;
+  row-gap: 10px;
+}
+.safety-row > .safety-ic,
+.safety-row > .set-ic {
+  align-self: start;
+}
+.set-ic {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  flex: none;
+  background: var(--accent-soft);
+  color: var(--accent-text);
+}
+.set-text strong {
+  display: block;
+  font-weight: 600;
+  font-size: 14px;
+  line-height: 1.35;
+}
+.set-text .sub {
+  color: var(--text-3);
+  font-size: 12.5px;
+  line-height: 1.45;
+  margin-top: 2px;
+}
+.set-act {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  justify-content: flex-end;
+  align-items: center;
+}
+@media (max-width: 640px) {
+  .safety-row {
+    grid-template-columns: 28px minmax(0, 1fr);
+  }
+  .set-act {
+    grid-column: 2;
+    justify-content: flex-start;
+  }
+}
+.safety-ic {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  flex: none;
+}
+.safety-ic.ok {
+  background: var(--ok-soft);
+  color: var(--ok-text);
+}
+.safety-ic.warn {
+  background: var(--warn-soft);
+  color: var(--warn-text);
+}
+.safety-ic.bad {
+  background: var(--danger-soft);
+  color: var(--danger-text);
+}
+/* new school year: class, what happens with it, new name */
+.year-row select {
+  flex: 0 0 210px;
+  width: 210px;
+}
+.year-row input {
+  flex: 0 0 110px;
+  width: 110px;
+}
+.invisible {
+  visibility: hidden;
+}
+@media (max-width: 640px) {
+  .year-row {
+    flex-wrap: wrap;
+  }
+  .year-row .grow {
+    flex: 1 0 70%;
+  }
+  .year-row select {
+    flex: 1 1 55%;
+    width: auto;
+  }
+  .year-row input {
+    flex: 1 1 30%;
+    width: auto;
+  }
+}

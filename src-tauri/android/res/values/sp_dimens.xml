@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- the corner of the widget; since Android 12 the phone says how round (values-v31) -->
+<resources>
+    <dimen name="sp_w_corner">22dp</dimen>
+</resources>

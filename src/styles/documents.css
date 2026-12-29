@@ -1,0 +1,144 @@
+/* Preview of LaTeX and JSON */
+/* LaTeX preview */
+.tex-doc .tex-title {
+  text-align: center;
+  margin: 0 0 18px;
+}
+.tex-doc .tex-title h1 {
+  margin-bottom: 4px;
+}
+.tex-q {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 18px 0 4px;
+  padding-top: 8px;
+  border-top: 1px solid var(--border);
+}
+.tex-qn {
+  font-weight: 700;
+}
+.tex-pts {
+  font-size: 11.5px;
+  font-weight: 650;
+  color: var(--accent-text);
+  background: var(--accent-soft);
+  border-radius: 99px;
+  padding: 1px 8px;
+  white-space: nowrap;
+}
+.tex-part .tex-pts {
+  margin-right: 6px;
+}
+.tex-sol {
+  border: 1.5px dashed color-mix(in srgb, var(--ok) 55%, transparent);
+  background: color-mix(in srgb, var(--ok) 6%, transparent);
+  border-radius: 8px;
+  padding: 6px 12px;
+  margin: 8px 0;
+}
+.tex-sol-h {
+  display: block;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--ok-text);
+}
+.tex-code {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 10px 12px;
+  overflow: auto;
+  font-size: 12.5px;
+}
+.tex-math {
+  font-family: 'Cambria Math', 'STIX Two Math', serif;
+}
+.tex-table {
+  width: auto !important;
+}
+.tex-table td,
+.tex-table th {
+  border: 1px solid var(--border);
+}
+.tex-env.tex-center {
+  text-align: center;
+}
+.tex-env.tex-center .table-wrap {
+  display: inline-block;
+}
+.tex-img {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12px;
+  color: var(--text-3);
+  border: 1px dashed var(--border);
+  border-radius: 6px;
+  padding: 2px 8px;
+}
+.tex-cap {
+  font-size: 12.5px;
+  color: var(--text-3);
+  text-align: center;
+  margin: 4px 0 10px;
+}
+.tex-notes {
+  font-size: 12px;
+  color: var(--text-3);
+  border-top: 1px solid var(--border);
+  margin-top: 20px;
+  padding-top: 8px;
+}
+hr.tex-pb {
+  border: 0;
+  border-top: 2px dashed var(--border);
+  margin: 22px 0;
+}
+.sc {
+  font-variant: small-caps;
+}
+.lg {
+  font-size: 1.15em;
+}
+.tex-box {
+  border: 1px solid currentColor;
+  padding: 0 3px;
+}
+/* JSON tree */
+.json-tree {
+  font:
+    12.5px/1.6 ui-monospace,
+    SFMono-Regular,
+    Menlo,
+    Consolas,
+    monospace;
+}
+.json-tree details {
+  margin-left: 4px;
+}
+.json-tree summary {
+  cursor: pointer;
+  color: var(--text-3);
+}
+.json-tree .jt {
+  border-left: 1px solid var(--border);
+  margin-left: 6px;
+  padding-left: 12px;
+}
+.json-tree .jk {
+  color: var(--accent-text);
+}
+.json-tree .string {
+  color: #b45309;
+}
+.json-tree .number {
+  color: #2563eb;
+}
+.json-tree .boolean,
+.json-tree .jn {
+  color: #7c3aed;
+}
