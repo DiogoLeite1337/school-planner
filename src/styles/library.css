@@ -1,0 +1,254 @@
+/* ---------- Templates ---------- */
+.lib-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+  gap: 12px;
+}
+.lib-card {
+  display: flex;
+  flex-direction: column;
+}
+.lib-main {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 8px;
+  padding: 14px 16px 10px;
+  color: inherit;
+  text-decoration: none;
+  border-radius: inherit;
+}
+.lib-main strong {
+  font-size: 15px;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+.lib-main:hover strong {
+  color: var(--accent-text);
+}
+.lib-kind {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--text-2);
+  font-size: 12px;
+}
+.lib-foot {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 12px 12px 16px;
+  font-size: 12px;
+}
+.lib-types {
+  display: flex;
+  gap: 4px;
+}
+.lib-types .file-ic {
+  width: 30px;
+  height: 22px;
+  font-size: 9px;
+  border-radius: 5px;
+}
+.lib-search {
+  width: 240px;
+}
+.lib-cols {
+  display: grid;
+  grid-template-columns: minmax(0, 1.9fr) minmax(0, 1fr);
+  gap: 16px;
+  align-items: start;
+}
+.lib-file .lib-open {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.lib-file select {
+  width: 158px;
+}
+.lib-open .title {
+  max-width: 100%;
+}
+.lib-bareme {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: inherit;
+  text-decoration: none;
+}
+.lib-bareme .grow {
+  display: flex;
+  flex-direction: column;
+}
+.lib-values {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+  gap: 10px 14px;
+}
+.lib-values label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+  font-size: 12.5px;
+}
+.lib-values label span {
+  overflow: hidden;
+  color: var(--text-2);
+  text-overflow: ellipsis;
+}
+.lib-use [data-target] {
+  align-self: flex-start;
+}
+.lib-use h4 {
+  margin: 0 0 8px;
+  font-size: 13.5px;
+}
+.lib-use summary {
+  margin: 10px 0 8px;
+  color: var(--text-2);
+  font-size: 13px;
+  cursor: pointer;
+}
+.lib-found {
+  max-height: 150px;
+  overflow: auto;
+}
+.lib-pair {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) 40px auto;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.lib-n {
+  color: var(--text-2);
+  font-size: 12px;
+  text-align: right;
+}
+.lib-n.none {
+  color: var(--danger-text);
+}
+.lib-pick {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+.lib-pick .list-row {
+  min-height: 44px;
+}
+.lib-pick .check-row {
+  min-width: 0;
+}
+
+/* ---------- The text of a Word or Excel file ---------- */
+.words-bar {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-bottom: 12px;
+  background: var(--surface);
+}
+.words-bar input {
+  width: min(220px, 34%);
+}
+.words {
+  max-width: 860px;
+  margin: 0 auto;
+}
+.words label {
+  display: block;
+  border-radius: 6px;
+}
+.words textarea {
+  display: block;
+  width: 100%;
+  min-height: 0;
+  padding: 5px 9px;
+  border: 1px solid transparent;
+  background: none;
+  line-height: 1.5;
+  resize: none;
+  overflow: hidden;
+  field-sizing: content;
+}
+.words textarea:hover {
+  border-color: var(--border);
+}
+.words textarea:focus {
+  border-color: var(--accent);
+  background: var(--surface);
+}
+.words .head textarea {
+  font-size: 16px;
+  font-weight: 650;
+}
+.words .in-table {
+  margin-left: 18px;
+  border-left: 2px solid var(--border);
+  border-radius: 0;
+}
+.words.zip textarea {
+  padding-block: 1px;
+  font-family: var(--mono, monospace);
+  font-size: 13px;
+}
+.words.xlsx label {
+  display: grid;
+  grid-template-columns: 130px minmax(0, 1fr);
+  align-items: center;
+  border-bottom: 1px solid var(--border);
+  border-radius: 0;
+}
+.words.xlsx label > span {
+  color: var(--text-2);
+  font-size: 12px;
+}
+.words .hit {
+  background: color-mix(in srgb, var(--accent) 10%, transparent);
+}
+.words .dim {
+  opacity: 0.45;
+}
+.words-where {
+  margin: 14px 9px 4px;
+  color: var(--text-2);
+  font-size: 12px;
+  font-weight: 650;
+}
+@media (max-width: 760px) {
+  .lib-cols {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .lib-file {
+    flex-wrap: wrap;
+  }
+  .lib-file .lib-open {
+    flex: 1 1 calc(100% - 60px);
+  }
+  .lib-file select {
+    flex: 1;
+    width: auto;
+  }
+  .lib-search {
+    flex: 1;
+    width: auto;
+  }
+  .lib-pair {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto auto;
+  }
+  .lib-pair > span:nth-of-type(1) {
+    display: none;
+  }
+}

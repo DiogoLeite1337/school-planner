@@ -1,0 +1,104 @@
+/* Code review: Print / PDF */
+/* print & PDF of code */
+.cp-grid {
+  display: grid;
+  grid-template-columns: 300px minmax(0, 1fr);
+  gap: 18px;
+  align-items: start;
+}
+.cp-side {
+  display: grid;
+  gap: 12px;
+}
+.cp-group {
+  padding: 14px 16px;
+}
+.cp-group + .cp-group {
+  border-top: 1px solid var(--border);
+}
+.cp-sets input[type='range'] {
+  width: 100%;
+}
+.cp-sets label b {
+  float: right;
+  font-weight: 600;
+}
+.cp-view {
+  position: sticky;
+  top: calc(var(--topbar-h) + 8px);
+  min-width: 0;
+}
+.cp-pager {
+  margin-bottom: 10px;
+  flex-wrap: nowrap;
+}
+.cp-pager select {
+  text-overflow: ellipsis;
+  flex: 1;
+  min-width: 0;
+  max-width: 420px;
+}
+.cp-pager [data-cp-count] {
+  white-space: nowrap;
+}
+.cp-paper {
+  position: relative;
+  overflow: auto;
+  border-radius: 6px;
+}
+.cp-paper svg {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  max-height: calc(calc(100vh / var(--zoom, 1)) - var(--topbar-h) - 80px);
+  margin: 0 auto;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  cursor: zoom-in;
+  font-variant-ligatures: none;
+}
+.cp-paper svg.zoom {
+  max-width: none;
+  max-height: none;
+  width: 794px;
+  margin: 0;
+  cursor: zoom-out;
+}
+.cp-paper text {
+  white-space: pre;
+}
+.cp-empty {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: #777;
+  pointer-events: none;
+}
+@media (max-width: 1100px) {
+  .cp-grid {
+    grid-template-columns: 245px minmax(0, 1fr);
+  }
+}
+@media (max-width: 820px) {
+  .cp-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .cp-side {
+    display: contents;
+  }
+  .cp-top {
+    order: 0;
+  }
+  .cp-view {
+    order: 1;
+    position: static;
+  }
+  .cp-sets {
+    order: 2;
+  }
+  .cp-paper svg:not(.zoom) {
+    width: 100%;
+    max-height: none;
+  }
+}

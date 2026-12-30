@@ -1,0 +1,111 @@
+/* Phone ↔ computer, content size */
+/* phone ↔ computer */
+.tr-wrap {
+  display: grid;
+  grid-template-columns: 240px minmax(0, 1fr);
+  gap: 20px;
+  align-items: start;
+}
+.tr-qr {
+  background: #fff;
+  border-radius: 12px;
+  padding: 8px;
+  border: 1px solid var(--border);
+  min-height: 224px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.tr-qr svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+.tr-step {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  font-size: 13.5px;
+}
+.tr-step > b {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--accent-fg);
+  display: grid;
+  place-items: center;
+  font-size: 12px;
+}
+.tr-code {
+  display: block;
+  word-break: break-all;
+  font-size: 11px;
+  margin-top: 6px;
+  user-select: all;
+}
+.tr-codebox {
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 10px 12px;
+  display: grid;
+  gap: 6px;
+  background: var(--surface-2, transparent);
+}
+.tr-codeline {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.tr-codeline > span:first-child {
+  width: 62px;
+  font-size: 12px;
+}
+.tr-codeline strong {
+  font-size: 17px;
+  user-select: all;
+}
+.tr-bigcode {
+  font-family: var(--mono, ui-monospace, monospace);
+  font-size: 24px !important;
+  letter-spacing: 0.06em;
+}
+.tr-choice {
+  align-items: flex-start;
+  text-align: left;
+  border: 1px solid var(--border);
+  border-radius: 11px;
+  padding: 12px;
+}
+.tr-choice svg {
+  margin-top: 2px;
+  color: var(--accent-text);
+}
+@media (max-width: 640px) {
+  .tr-wrap {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .tr-qr {
+    max-width: 260px;
+    margin: 0 auto;
+  }
+}
+
+/* ---------- Content size (Settings → Appearance) ---------- */
+.zoom-ctl {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.zoom-ctl select {
+  width: auto;
+  flex: 1;
+  min-width: 90px;
+}
+.zoom-ctl .btn {
+  min-width: 38px;
+  padding: 0 10px;
+  font-weight: 700;
+}

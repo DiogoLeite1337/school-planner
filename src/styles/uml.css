@@ -1,0 +1,84 @@
+/* ---------- UML class diagrams ---------- */
+.uml-pane,
+.uml-legend,
+.uml-modal {
+  --uml-ink: var(--text);
+  --uml-paper: var(--surface-solid, var(--surface));
+  --uml-head: color-mix(in srgb, var(--text) 9%, transparent);
+  --uml-mod: color-mix(in srgb, var(--accent) 26%, transparent);
+  --uml-miss: color-mix(in srgb, var(--danger) 26%, transparent);
+  --uml-more: color-mix(in srgb, var(--warn) 30%, transparent);
+  --uml-red: var(--danger);
+}
+.uml-c-mod {
+  background: var(--uml-mod);
+}
+.uml-c-miss {
+  background: var(--uml-miss);
+}
+.uml-c-more {
+  background: var(--uml-more);
+}
+.uml-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+  margin-bottom: 12px;
+}
+.uml-bar .cr-legend,
+.uml-bar .cr-issue {
+  margin: 0;
+}
+.uml-two {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.uml-pane {
+  min-width: 0;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface);
+  overflow: hidden;
+}
+.uml-title {
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--border);
+  font-weight: 650;
+  font-size: 13px;
+}
+.uml-scroll {
+  padding: 12px;
+  overflow: auto;
+}
+/* a wide diagram is made smaller, but not below 70 % (min-width in the drawing): then it scrolls */
+.uml-scroll svg {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 0 auto;
+}
+.uml-go {
+  cursor: pointer;
+}
+.uml-go:hover text {
+  fill: var(--accent);
+}
+.uml-pick {
+  display: flex;
+  margin-bottom: 10px;
+}
+.uml-pick button {
+  flex: 1;
+}
+@media (min-width: 821px) {
+  .modal.uml-modal {
+    max-width: min(1800px, calc(96vw / var(--zoom, 1)));
+  }
+}
+@media (max-width: 820px) {
+  .uml-bar > .grow {
+    flex: 1 0 100%;
+  }
+}

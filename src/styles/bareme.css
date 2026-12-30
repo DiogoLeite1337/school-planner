@@ -1,0 +1,464 @@
+/* ---------- Barème: the sheet ---------- */
+.bm-sheet {
+  overflow: hidden;
+}
+.bm-row {
+  display: grid;
+  grid-template-columns: 52px minmax(0, 1.1fr) minmax(0, 1fr) minmax(0, 1.25fr) 84px 40px;
+  border-bottom: 1px solid var(--border);
+}
+.bm-row > * {
+  border-right: 1px solid var(--border);
+  min-width: 0;
+}
+.bm-row > :last-child {
+  border-right: 0;
+}
+.bm-head {
+  background: var(--surface-2);
+  font-size: 12px;
+  font-weight: 650;
+  color: var(--text-2);
+}
+.bm-head span {
+  padding: 8px 10px;
+}
+.bm-head span:nth-child(5) {
+  text-align: center;
+}
+.bm-q {
+  background: color-mix(in srgb, var(--text) 6%, transparent);
+  grid-template-columns: minmax(0, 1fr) 84px 40px;
+  align-items: center;
+}
+.bm-q > * {
+  border-right: 0;
+}
+.bm-q textarea {
+  font-weight: 650;
+}
+.bm-q strong {
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+.bm-no {
+  padding: 9px 4px 8px 10px;
+  font-size: 13px;
+  color: var(--text-3);
+  font-variant-numeric: tabular-nums;
+}
+/* fields look like cells: a frame only where the cursor is */
+.bm-sheet :is(textarea, input:not([type='checkbox']), select) {
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  width: 100%;
+  min-height: 0;
+  height: auto;
+  padding: 8px 10px;
+  font-size: 14px;
+  line-height: 1.4;
+  resize: none;
+  overflow: hidden;
+  display: block;
+  field-sizing: content;
+}
+.bm-sheet :is(textarea, input:not([type='checkbox']), select):focus {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+  background: var(--surface);
+}
+.bm-max input:not([type='checkbox']) {
+  text-align: center;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+}
+.bm-max select {
+  font-size: 12px;
+  padding: 2px 20px 2px 8px;
+}
+.bm-hint {
+  display: block;
+  padding: 0 4px 6px;
+  font-size: 11px;
+  line-height: 1.25;
+  text-align: center;
+  color: var(--warn-text);
+}
+.bm-hint:empty {
+  display: none;
+}
+.bm-menu {
+  justify-self: center;
+  margin-top: 4px;
+  border-radius: 8px;
+}
+.bm-q .bm-menu {
+  margin-top: 0;
+}
+.bm-line {
+  display: flex;
+  align-items: flex-start;
+}
+.bm-line .bm-pts:not([type='checkbox']) {
+  width: 58px;
+  flex: none;
+  text-align: right;
+  font-weight: 650;
+  padding-right: 6px;
+  field-sizing: fixed;
+}
+.bm-line textarea {
+  flex: 1;
+  min-width: 0;
+  padding-left: 4px;
+}
+.bm-line .icon-btn {
+  flex: none;
+  margin-top: 4px;
+  opacity: 0;
+}
+.bm-line:is(:hover, :focus-within) .icon-btn {
+  opacity: 1;
+}
+@media (hover: none) {
+  .bm-line .icon-btn {
+    opacity: 0.6;
+  }
+}
+.bm-line.open {
+  background: var(--warn-soft);
+}
+.bm-n {
+  flex: none;
+  display: grid;
+  place-items: center;
+  min-width: 26px;
+  height: 22px;
+  margin-top: 8px;
+  padding: 0 6px;
+  border-radius: 99px;
+  font-size: 11.5px;
+  font-weight: 650;
+  background: var(--surface-2);
+  color: var(--text-2);
+}
+.bm-n.dec {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+.bm-add {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  border: 0;
+  background: none;
+  color: var(--text-3);
+  font-size: 12.5px;
+  padding: 8px 10px;
+  cursor: pointer;
+}
+.bm-add:hover {
+  color: var(--accent);
+}
+.bm-addc {
+  width: 100%;
+  padding-left: 58px;
+  border-bottom: 1px solid var(--border);
+}
+.bm-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 18px;
+  padding: 12px;
+}
+.bm-totals {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 10px;
+}
+.bm-total {
+  font-size: 17px;
+  font-variant-numeric: tabular-nums;
+}
+.bm-rules {
+  width: 100%;
+  field-sizing: content;
+  min-height: 74px;
+}
+
+/* ---------- Copy by copy ---------- */
+.mk-title {
+  margin-bottom: 8px;
+}
+.mk-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 300px;
+  gap: 16px;
+  align-items: start;
+}
+.mk-main > .card {
+  margin-bottom: 14px;
+}
+.mk-side {
+  display: grid;
+  gap: 14px;
+  position: sticky;
+  top: calc(var(--topbar-h) + 66px);
+}
+.mk-sum {
+  flex: none;
+  display: grid;
+  justify-items: end;
+  line-height: 1.2;
+  padding: 0 8px;
+  font-size: 11.5px;
+}
+.mk-total {
+  font-size: 17px;
+  font-variant-numeric: tabular-nums;
+}
+.mk-total small {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-3);
+}
+.mk-total.pass {
+  color: var(--ok-text);
+}
+.mk-total.fail {
+  color: var(--danger-text);
+}
+.mk-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 8px 16px;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--border);
+  scroll-margin: 140px 0 80px;
+}
+.mk-row:last-child {
+  border-bottom: 0;
+}
+.mk-name {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  font-weight: 600;
+}
+.mk-name .bm-no {
+  padding: 0;
+  flex: none;
+  font-weight: 500;
+  line-height: inherit;
+}
+.mk-answer {
+  margin-top: 2px;
+  font-size: 13px;
+  color: var(--text-2);
+  white-space: pre-line;
+}
+.mk-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+}
+.bm-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  min-height: 32px;
+  padding: 4px 11px;
+  border: 1px solid var(--border-strong);
+  border-radius: 16px;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-size: 13px;
+  line-height: 1.3;
+  text-align: left;
+  cursor: pointer;
+}
+.bm-chip b {
+  flex: none;
+  font-variant-numeric: tabular-nums;
+}
+.bm-chip.plus b {
+  color: var(--ok-text);
+}
+.bm-chip.minus b {
+  color: var(--danger-text);
+}
+.bm-chip.open b {
+  color: var(--warn-text);
+}
+.bm-chip.on.plus {
+  background: var(--ok-soft);
+  border-color: var(--ok);
+}
+.bm-chip.on.minus {
+  background: var(--danger-soft);
+  border-color: var(--danger);
+}
+.bm-chip.on.zero {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+}
+.bm-chip.on.open {
+  background: var(--warn-soft);
+  border-color: var(--warn);
+}
+.bm-chip.add {
+  border-style: dashed;
+  border-color: var(--border);
+  background: none;
+  color: var(--text-3);
+}
+.mk-pts {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  align-self: start;
+}
+.mk-pts input {
+  width: 64px;
+  height: 38px;
+  text-align: center;
+  font-size: 16px;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+}
+.mk-row:not(.todo) .mk-pts input {
+  border-color: var(--accent);
+}
+.mk-pts .btn {
+  min-width: 38px;
+  height: 38px;
+  justify-content: center;
+}
+.mk-rules {
+  margin: 0;
+  padding-left: 18px;
+  font-size: 13.5px;
+}
+.mk-rules li {
+  margin: 4px 0;
+}
+.gb-name {
+  color: inherit;
+  text-decoration: none;
+}
+.gb-name:hover strong {
+  color: var(--accent);
+}
+.cr-crit .mk-chips {
+  margin: 4px 0 6px;
+}
+.cr-crit:has(.mk-chips) {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+@media (max-width: 1000px) {
+  .mk-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .mk-side {
+    position: static;
+  }
+}
+/* computer: the headings name the columns, empty cells stay empty until the mouse or cursor is there */
+@media (min-width: 821px) and (hover: hover) {
+  .bm-row:not(:hover, :focus-within) :is(.bm-answer, .bm-crit) textarea::placeholder {
+    color: transparent;
+  }
+}
+/* phone: every criterion is a small block */
+@media (max-width: 820px) {
+  .bm-head {
+    display: none;
+  }
+  .bm-row:not(.bm-q, .bm-head) {
+    grid-template-columns: 40px minmax(0, 1fr) 72px 40px;
+    grid-template-areas: 'no crit max menu' '. answer answer answer' '. lines lines lines';
+    padding: 4px 0 6px;
+  }
+  .bm-row > * {
+    border-right: 0;
+  }
+  .bm-row > .bm-no {
+    grid-area: no;
+    padding-top: 11px;
+  }
+  .bm-crit {
+    grid-area: crit;
+    font-weight: 600;
+  }
+  .bm-answer {
+    grid-area: answer;
+  }
+  .bm-lines {
+    grid-area: lines;
+  }
+  .bm-max {
+    grid-area: max;
+  }
+  .bm-row > .bm-menu {
+    grid-area: menu;
+  }
+  .bm-q > .bm-menu {
+    grid-area: auto;
+  }
+  .bm-q {
+    grid-template-columns: minmax(0, 1fr) 72px 40px;
+  }
+  .bm-sheet :is(textarea, input:not([type='checkbox']), select) {
+    font-size: 16px;
+  }
+  .bm-max input:not([type='checkbox']) {
+    background: var(--surface-2);
+    border-radius: 8px;
+  }
+  .bm-crit textarea,
+  .bm-answer textarea {
+    padding-left: 4px;
+  }
+  .bm-add {
+    min-height: 40px;
+    padding-left: 4px;
+  }
+  .bm-addc {
+    padding-left: 44px;
+  }
+  .mk-row {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 12px;
+  }
+  .mk-pts {
+    justify-content: flex-end;
+  }
+  .mk-pts .btn,
+  .mk-pts input {
+    height: 42px;
+  }
+  .mk-pts .btn {
+    min-width: 52px;
+  }
+  .bm-chip {
+    min-height: 38px;
+    font-size: 14px;
+    border-radius: 19px;
+  }
+}
+@media print {
+  .bm-add,
+  .bm-menu,
+  .bm-foot .btn {
+    display: none;
+  }
+}

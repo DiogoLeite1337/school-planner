@@ -1,0 +1,3 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- these are found by their name, not by R: a release build must not throw them out as unused -->
+<resources xmlns:tools="http://schemas.android.com/tools" tools:keep="@layout/sp_*,@drawable/sp_*,@color/sp_*,@xml/sp_*,@dimen/sp_*" />

@@ -1,0 +1,185 @@
+/* ---------- Scratch: the blocks as Scratch draws them (scratch/original.js) ---------- */
+.so-work {
+  position: fixed;
+  top: 0;
+  left: -5000px;
+  width: 1600px;
+  height: 1200px;
+  overflow: hidden;
+  visibility: hidden;
+  pointer-events: none;
+  contain: strict;
+}
+.sb3 {
+  --so-text: #fff;
+  --so-field: #575e75;
+  --so-motion-1: #4c97ff;
+  --so-motion-2: #4280d7;
+  --so-motion-3: #3373cc;
+  --so-looks-1: #9966ff;
+  --so-looks-2: #855cd6;
+  --so-looks-3: #774dcb;
+  --so-sounds-1: #cf63cf;
+  --so-sounds-2: #c94fc9;
+  --so-sounds-3: #bd42bd;
+  --so-control-1: #ffab19;
+  --so-control-2: #ec9c13;
+  --so-control-3: #cf8b17;
+  --so-event-1: #ffbf00;
+  --so-event-2: #e6ac00;
+  --so-event-3: #cc9900;
+  --so-sensing-1: #5cb1d6;
+  --so-sensing-2: #47a8d1;
+  --so-sensing-3: #2e8eb8;
+  --so-operators-1: #59c059;
+  --so-operators-2: #46b946;
+  --so-operators-3: #389438;
+  --so-data-1: #ff8c1a;
+  --so-data-2: #ff8000;
+  --so-data-3: #db6e00;
+  --so-data_lists-1: #ff661a;
+  --so-data_lists-2: #ff5500;
+  --so-data_lists-3: #e64d00;
+  --so-more-1: #ff6680;
+  --so-more-2: #ff4d6a;
+  --so-more-3: #ff3355;
+  --so-pen-1: #0fbd8c;
+  --so-pen-2: #0da57a;
+  --so-pen-3: #0b8e69;
+}
+.so-svg {
+  display: block;
+  width: calc(var(--w) * var(--so-zoom, 0.75));
+  max-width: 100%;
+  height: auto;
+  overflow: visible;
+  print-color-adjust: exact;
+  -webkit-print-color-adjust: exact;
+}
+.so-svg text {
+  fill: var(--so-text);
+  font:
+    500 12pt 'Helvetica Neue',
+    Helvetica,
+    sans-serif;
+}
+.so-svg .blocklyInputField:not(.blocklyDropdownField) > text {
+  fill: var(--so-field);
+}
+/* on paper: what Scratch calls “high contrast” */
+.sb3.so-paper {
+  --so-text: #000;
+  --so-field: #000;
+  --so-motion-1: #80b5ff;
+  --so-motion-2: #b3d2ff;
+  --so-motion-3: #3373cc;
+  --so-looks-1: #ccb3ff;
+  --so-looks-2: #ddccff;
+  --so-looks-3: #774dcb;
+  --so-sounds-1: #e19de1;
+  --so-sounds-2: #ffb3ff;
+  --so-sounds-3: #bd42bd;
+  --so-control-1: #ffbe4c;
+  --so-control-2: #ffda99;
+  --so-control-3: #cf8b17;
+  --so-event-1: #ffd966;
+  --so-event-2: #ffecb3;
+  --so-event-3: #cc9900;
+  --so-sensing-1: #85c4e0;
+  --so-sensing-2: #aed8ea;
+  --so-sensing-3: #2e8eb8;
+  --so-pen-1: #13ecaf;
+  --so-pen-2: #75f0cd;
+  --so-pen-3: #0b8e69;
+  --so-operators-1: #7ece7e;
+  --so-operators-2: #b5e3b5;
+  --so-operators-3: #389438;
+  --so-data-1: #ffa54c;
+  --so-data-2: #ffcc99;
+  --so-data-3: #db6e00;
+  --so-data_lists-1: #ff9966;
+  --so-data_lists-2: #ffcab0;
+  --so-data_lists-3: #e64d00;
+  --so-more-1: #ff99aa;
+  --so-more-2: #ffccd5;
+  --so-more-3: #ff3355;
+}
+.so-paper .so-svg image.so-ink {
+  filter: brightness(0);
+}
+/* narrow screens: the blocks get smaller, but stay readable; the rest can be pushed aside */
+.sb3 .script:has(> .so-svg) {
+  overflow-x: auto;
+}
+.sb3 .script > .so-svg {
+  min-width: calc(var(--w) * 0.5);
+}
+@media screen and (max-width: 820px) {
+  .sb3 .script > .so-svg {
+    min-width: calc(var(--w) * 0.6);
+  }
+}
+.sb3 .script.so-wait {
+  min-height: 90px;
+}
+.sb3 .so-wait > * {
+  visibility: hidden;
+}
+.sb3 .so-long {
+  margin: 8px 0 0;
+  color: #575e75;
+  font-size: 0.85rem;
+  overflow-wrap: anywhere;
+}
+.so-marks path {
+  fill: none;
+  stroke-width: 3.5;
+  stroke-linejoin: round;
+}
+.so-marks .so-halo {
+  stroke: #fff;
+  stroke-width: 7;
+}
+.so-marks .sb-mod {
+  stroke: #1c7ed6;
+}
+.so-marks .sb-lack {
+  stroke: #e03131;
+}
+.so-marks .sb-extra {
+  stroke: #e8590c;
+  stroke-dasharray: 9 6;
+  stroke-width: 4;
+}
+.sg-flag > svg {
+  width: 0.95em;
+  height: 1em;
+  margin-inline: 0.05em;
+  vertical-align: -0.13em;
+}
+@media print {
+  .sb3 .script:has(> .so-svg) {
+    overflow: visible;
+  }
+  .sb3 .script > .so-svg {
+    --so-zoom: 0.62;
+    min-width: 0;
+  }
+  .sb3 .script.so-wait > * {
+    visibility: visible;
+  }
+}
+.licences {
+  margin: 0;
+  white-space: pre-wrap;
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+
+/* helpers that the library puts at the end of the page: not to be seen, and they must not make the page longer */
+.blocklyWidgetDiv,
+.blocklyDropDownDiv,
+.blocklyTooltipDiv,
+.blocklyComputeCanvas {
+  display: none !important;
+}
